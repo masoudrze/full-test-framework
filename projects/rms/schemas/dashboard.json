@@ -1,0 +1,56 @@
+{
+    "type": "object",
+    "required": [
+        "Message",
+        "EniacResultCode",
+        "Success",
+        "Data"
+    ],
+    "properties": {
+        "Message": {
+            "type": "string"
+        },
+        "EniacResultCode": {
+            "type": "integer",
+            "const": 0
+        },
+        "Success": {
+            "type": "boolean",
+            "const": true
+        },
+        "Data": {
+            "type": "object",
+            "required": [
+                "accessible_reports_count",
+                "top_five_frequent_reports_calls_count",
+                "most_viewed_report_calls_count",
+                "frequent_reports",
+                "recent_reports",
+                "view_trend"
+            ],
+            "properties": {
+                "accessible_reports_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "top_five_frequent_reports_calls_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "most_viewed_report_calls_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "frequent_reports": {
+                    "type": "array"
+                },
+                "recent_reports": {
+                    "type": "array"
+                },
+                "view_trend": {
+                    "type": "array"
+                }
+            }
+        }
+    }
+}
