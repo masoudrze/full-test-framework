@@ -14,6 +14,7 @@ class Settings:
     username: str
     password: str
     request_timeout: int
+    otp: str
 
 
 def load_settings() -> Settings:
@@ -29,6 +30,7 @@ def load_settings() -> Settings:
         api_base_url=os.getenv(f"{prefix}_API_BASE_URL", ""),
         username=os.getenv(f"{prefix}_USERNAME", ""),
         password=os.getenv(f"{prefix}_PASSWORD", ""),
+        otp=os.getenv(f"{prefix}_OTP", ""),
         request_timeout=int(os.getenv("REQUEST_TIMEOUT", "30")),
     )
 
