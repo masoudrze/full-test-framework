@@ -69,16 +69,12 @@ def test_login_with_otp():
         assert login_response.status_code == 200
         assert login_response.json()["Success"] is True
 
-        # Step 2: Enter OTP
-        # otp = input("Enter OTP: ").strip()
-        otp = 123456
-
         # Step 3: Verify OTP
         otp_response = client.post(
             "/RMS/v1/verify_otp",
             json={
                 "username": settings.username,
-                "otp_string": otp,
+                "otp_string": settings.otp,
             },
             headers=headers,
         )
