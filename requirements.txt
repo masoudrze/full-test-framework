@@ -3,3 +3,4 @@ requests
 pytest-playwright
 allure-pytest
 python-dotenv
+jsonschema
