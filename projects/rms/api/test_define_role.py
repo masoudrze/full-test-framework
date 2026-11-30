@@ -3,7 +3,7 @@ from uuid import uuid4
 
 
 @pytest.mark.api
-def test_create_role(authenticated_client):
+def test_define_role(authenticated_client):
 
     title = f"QA-Role-{uuid4().hex[:8]}"
 
