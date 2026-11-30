@@ -4,7 +4,7 @@ from core.api_client import APIClient
 from core.config import settings
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def api_client():
 
     client = APIClient(
@@ -23,7 +23,7 @@ def api_client():
     client.close()
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def authenticated_client(api_client):
 
     login_response = api_client.post(
