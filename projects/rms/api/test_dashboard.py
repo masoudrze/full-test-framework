@@ -25,6 +25,3 @@ def test_get_dashboard(authenticated_client):
 
     assert response.status_code == 200
     assert_json_schema(response.json(), SCHEMA_PATH)
-    data = response.json()
-
-    print("Response:", data)
