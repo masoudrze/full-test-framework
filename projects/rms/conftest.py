@@ -63,8 +63,8 @@ def authenticated_client(api_client):
 
 
 
-@pytest.fixture(scope="session")
-def defined_user(authenticated_client):
+@pytest.fixture
+def created_user(authenticated_client):
 
     payload = {
         "first_name": "QA",
@@ -73,14 +73,19 @@ def defined_user(authenticated_client):
         "mobile": "09127712038",
         "user_name": f"qa_{uuid4().hex[:8]}",
         "password": "Test@123456",
-        "role_ids": [1]
+        "role_ids": [81]
     }
 
     response = authenticated_client.post(
         "/RMS/v1/users",
-        json=payload,
+        json=payload
     )
 
     assert response.status_code == 201, response.text
     assert response.json()["Success"] is True
+
+    return {
+        **payload,
+        "user_id": response.json()["Data"]["user_id"]
+    }
     
