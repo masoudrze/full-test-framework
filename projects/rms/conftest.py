@@ -79,7 +79,7 @@ def defined_role(authenticated_client):
     assert body["Success"] is True
     assert body["EniacResultCode"] == 0
 
-    return response.json()["Data"]
+    return body["Data"]
 
 
 
@@ -103,7 +103,7 @@ def role_with_permissions(authenticated_client, defined_role):
 
 
 @pytest.fixture
-def created_user(authenticated_client):
+def defined_user(authenticated_client):
 
     payload = {
         "first_name": "QA",
@@ -129,6 +129,39 @@ def created_user(authenticated_client):
     }
 
 
+
+@pytest.fixture
+def defined_data_source(authenticated_client):
+    data_source_title = f"QA-Role-{uuid4().hex[:8]}"
+    ip = "192.168.1.1"
+    port = "1234"
+    user_name = "user"
+    password = "password"
+    service_name = "service_name"
+
+
+    response = authenticated_client.post(
+        "/RMS/v1/data_source",
+        json={
+                "data_source_title": data_source_title,
+                "ip": ip,
+                "port": port,
+                "user_name": user_name,
+                "password": password,
+                "service_name": service_name
+        },
+
+    )
+
+    assert response.status_code == 201, response.text
+
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    return body["Data"]
 
 
 
