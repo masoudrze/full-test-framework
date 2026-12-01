@@ -165,5 +165,26 @@ def defined_data_source(authenticated_client):
 
 
 
-# @pytest.fixture
-# def defined_report_category():
+@pytest.fixture
+def defined_report_category(authenticated_client):
+
+    report_category_title = f"QA-Report-Category-{uuid4().hex[:8]}"
+    parent_category_id = None
+
+    response = authenticated_client.post(
+        "/RMS/v1/report_categories",
+        json={"report_category_title": report_category_title,
+              "parent_category_id": parent_category_id
+              },
+    )
+
+    assert response.status_code == 201, response.text
+
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    return body["Data"]
+
