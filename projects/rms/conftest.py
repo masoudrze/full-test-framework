@@ -132,7 +132,7 @@ def defined_user(authenticated_client):
 
 @pytest.fixture
 def defined_data_source(authenticated_client):
-    data_source_title = f"QA-Role-{uuid4().hex[:8]}"
+    data_source_title = f"QAAAA-Role-{uuid4().hex[:8]}"
     ip = "192.168.1.1"
     port = "1234"
     user_name = "user"
