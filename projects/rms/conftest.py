@@ -85,64 +85,6 @@ def authenticated_client():
 
 
 
-#------------------------------------------------------------------------
-
-# @pytest.fixture(scope="session")
-# def api_client():
-
-#     client = APIClient(
-#         base_url=settings.api_base_url,
-#         timeout=settings.request_timeout,
-#     )
-
-#     client.set_headers({
-#         "Accept": "application/json; version=v1",
-#         "Content-Type": "application/json",
-#         "accept-language": "fa",
-#     })
-
-#     yield client
-
-#     client.close()
-
-
-# @pytest.fixture(scope="session")
-# def authenticated_client(api_client):
-
-#     login_response = api_client.post(
-#         "/RMS/v1/login",
-#         json={
-#             "username": settings.username,
-#             "password": settings.password,
-#         },
-#     )
-
-#     assert login_response.status_code == 200
-#     assert login_response.json()["Success"] is True
-
-#     otp_response = api_client.post(
-#         "/RMS/v1/verify_otp",
-#         json={
-#             "username": settings.username,
-#             "otp_string": settings.otp,
-#         },
-#     )
-
-#     assert otp_response.status_code == 200
-#     assert otp_response.json()["Success"] is True
-
-#     access_token = otp_response.json()["Data"]["access_token"]
-
-#     assert access_token
-
-#     api_client.set_headers({
-#         "Authorization": f"Bearer {access_token}"
-#     })
-
-#     return api_client
-
-
-
 
 
 @pytest.fixture
@@ -186,7 +128,7 @@ def role_with_permissions(authenticated_client, defined_role):
 
 
 @pytest.fixture
-def defined_user(authenticated_client, defined_role):
+def defined_user(authenticated_client, role_with_permissions):
 
     payload = {
         "first_name": "QA",
@@ -195,7 +137,7 @@ def defined_user(authenticated_client, defined_role):
         "mobile": "09127712038",
         "user_name": f"qa_{uuid4().hex[:8]}",
         "password": "Test@123456",
-        "role_ids": [defined_role["role_id"]]
+        "role_ids": [role_with_permissions["role_id"]]
     }
 
     response = authenticated_client.post(
@@ -243,132 +185,6 @@ def ready_user_client(authenticate_defined_user, defined_user):
     assert response.json()["Success"] is True
 
     return authenticate_defined_user
-# @pytest.fixture
-# def defined_user(authenticated_client,defined_role):
-#     role_ids = defined_role["role_id"]
-#     payload = {
-#         "first_name": "QA",
-#         "last_name": "Test",
-#         "national_code": generate_national_code(),
-#         "mobile": "09127712038",
-#         "user_name": f"qa_{uuid4().hex[:8]}",
-#         "password": "Test@123456",
-#         "role_ids": role_ids
-#     }
-
-#     response = authenticated_client.post(
-#         "/RMS/v1/users",
-#         json=payload
-#     )
-
-#     assert response.status_code == 201, response.text
-#     assert response.json()["Success"] is True
-
-#     return response.json()["Data"]
-
-
-# @pytest.fixture
-# def defined_user(authenticated_client, defined_role):
-#     payload = {
-#         "first_name": "QA",
-#         "last_name": "Test",
-#         "national_code": generate_national_code(),
-#         "mobile": "09127712038",
-#         "user_name": f"qa_{uuid4().hex[:8]}",
-#         "password": "Test@123456",
-#         "role_ids": [defined_role["role_id"]]
-#     }
-
-#     response = authenticated_client.post(
-#         "/RMS/v1/users",
-#         json=payload
-#     )
-
-#     assert response.status_code == 201, response.text
-#     assert response.json()["Success"] is True
-
-#     return response.json()["Data"]
-       
-    
-
-
-# @pytest.fixture
-# def authenticate_defined_user(defined_user):
-
-#     client = APIClient(
-#         base_url=settings.api_base_url,
-#         timeout=settings.request_timeout
-#     )
-
-#     client.set_headers({
-#         "Accept": "application/json; version=v1",
-#         "Content-Type": "application/json",
-#         "accept-language": "fa"
-#     })
-
-#     try:
-#         username = defined_user["user_name"]
-#         password = defined_user["password"]
-
-#         login_response = client.post(
-#             "/RMS/v1/login",
-#             json={
-#                 "username": username,
-#                 "password": password
-#             }
-#         )
-
-#         assert login_response.status_code == 200, login_response.text
-#         assert login_response.json()["Success"] is True
-
-#         otp_response = client.post(
-#             "/RMS/v1/verify_otp",
-#             json={
-#                 "username": username,
-#                 "otp_string": settings.otp
-#             }
-#         )
-
-#         assert otp_response.status_code == 200, otp_response.text
-#         assert otp_response.json()["Success"] is True
-
-#         access_token = otp_response.json()["Data"]["access_token"]
-
-#         assert access_token
-
-#         client.set_headers({
-#             "Authorization": f"Bearer {access_token}"
-#         })
-
-#         yield client
-
-#     finally:
-#         client.close()
-
-
-
-
-# @pytest.fixture
-# def ready_user_client(authenticate_defined_user, defined_user):
-
-#     new_password = "Aa123456"
-
-#     payload = {
-#         "old_password": defined_user["password"],
-#         "new_password": new_password,
-#         "confirm_new_password": new_password
-#     }
-
-#     response = authenticate_defined_user.post(
-#         "/RMS/v1/change_password",
-#         json=payload
-#     )
-
-#     assert response.status_code == 200, response.text
-#     assert response.json()["Success"] is True
-
-#     return authenticate_defined_user
-
 
 
 
@@ -432,65 +248,3 @@ def defined_report_category(authenticated_client):
     return body["Data"]
 
 
-
-
-
-#////////////////////////////////////////////////////
-
-
-@pytest.fixture(scope="session")
-def authenticate_defined_user(api_client,defined_user):
-    username = defined_user["user_name"]
-    password = "Test@123456"
-    login_response = api_client.post(
-        "/RMS/v1/login",
-        json={
-            "username": username,
-            "password": password,
-        },
-    )
-
-    assert login_response.status_code == 200
-    assert login_response.json()["Success"] is True
-
-    otp_response = api_client.post(
-        "/RMS/v1/verify_otp",
-        json={
-            "username": settings.username,
-            "otp_string": settings.otp,
-        },
-    )
-
-    assert otp_response.status_code == 200
-    assert otp_response.json()["Success"] is True
-
-    access_token = otp_response.json()["Data"]["access_token"]
-
-    assert access_token
-
-    api_client.set_headers({
-        "Authorization": f"Bearer {access_token}"
-    })
-
-    return api_client
-
-
-@pytest.fixture(scope="session")
-def test_change_password(authenticate_defined_user):
-
-    new_password = "Aa123456"
-
-    payload = {
-        "old_password": "Test@123456",
-        "new_password": new_password,
-        "confirm_new_password": new_password
-    }
-
-    response = authenticate_defined_user.post(
-        "/RMS/v1/change_password",
-        json=payload
-    )
-
-    assert response.status_code == 200, response.text
-
-   
