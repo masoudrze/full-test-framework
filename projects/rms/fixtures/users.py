@@ -60,3 +60,29 @@ def ready_user_client(authenticate_defined_user, defined_user):
     assert response.json()["Success"] is True
 
     return authenticate_defined_user
+
+
+
+
+@pytest.fixture
+def created_user(ready_user_client):
+
+    payload = {
+        "first_name": "QA",
+        "last_name": "Test",
+        "national_code": generate_national_code(),
+        "mobile": "09127712038",
+        "user_name": f"qa_{uuid4().hex[:8]}",
+        "password": "Test@123456",
+        "role_ids": [1]
+    }
+
+    response = ready_user_client.post(
+        "/RMS/v1/users",
+        json=payload
+    )
+
+    assert response.status_code == 201, response.text
+    assert response.json()["Success"] is True
+
+    return response.json()["Data"]

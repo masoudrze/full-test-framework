@@ -12,6 +12,7 @@ from .fixtures.users import (
     defined_user,
     authenticate_defined_user,
     ready_user_client,
+    created_user,
 )
 
 from .fixtures.categories import (
@@ -21,3 +22,5 @@ from .fixtures.categories import (
 from .fixtures.data_sources import (
     defined_data_source,
 )
+
+
