@@ -12,7 +12,7 @@ def defined_user(authenticated_client, role_with_permissions):
         "last_name": "Test",
         "national_code": generate_national_code(),
         "mobile": "09127712038",
-        "user_name": f"qa_{uuid4().hex[:8]}",
+        "user_name": f"qab_{uuid4().hex[:8]}",
         "password": "Test@123456",
         "role_ids": [role_with_permissions["role_id"]]
     }

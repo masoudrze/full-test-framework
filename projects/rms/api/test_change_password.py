@@ -1,17 +1,17 @@
 import pytest
 
 @pytest.mark.api
-def test_change_password(defined_user, authenticate_defined_user):
+def test_change_password(ready_user_client):
 
-    new_password = "Aa123456"
+    new_password = "Aa1234567"
 
     payload = {
-        "old_password": defined_user["password"],
+        "old_password": "Aa123456",
         "new_password": new_password,
         "confirm_new_password": new_password
     }
 
-    response = authenticate_defined_user.post(
+    response = ready_user_client.post(
         "/RMS/v1/change_password",
         json=payload
     )
