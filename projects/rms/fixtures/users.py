@@ -65,7 +65,7 @@ def ready_user_client(authenticate_defined_user, defined_user):
 
 
 @pytest.fixture
-def created_user(ready_user_client):
+def created_user_by_client(ready_user_client):
 
     payload = {
         "first_name": "QA",

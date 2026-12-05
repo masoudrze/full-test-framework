@@ -53,8 +53,8 @@ def test_get_users(ready_user_client):
 
 @pytest.mark.api
 def test_defined_user_exists_in_list(
-    authenticated_admin,
-    created_user
+    ready_user_client,
+    created_user_by_client
 ):
 
     url = "/RMS/v1/users"
@@ -62,20 +62,20 @@ def test_defined_user_exists_in_list(
 
     while url:
 
-        response = authenticated_admin.get(url)
+        response = ready_user_client.get(url)
 
         assert response.status_code == 200, response.text
 
         data = response.json()["Data"]
 
-        print("Expected ID:", created_user["user_id"])
+        print("Expected ID:", created_user_by_client["user_id"])
         print("Count:", data["count"])
         print("User IDs:", [u["user_id"] for u in data["results"]])
 
         found_user = next(
             (
                 user for user in data["results"]
-                if user["user_id"] == created_user["user_id"]
+                if user["user_id"] == created_user_by_client["user_id"]
             ),
             None
         )
@@ -94,4 +94,4 @@ def test_defined_user_exists_in_list(
         "mobile",
         "user_name"
     ]:
-        assert found_user[field] == created_user[field], field
+        assert found_user[field] == created_user_by_client[field], field

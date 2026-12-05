@@ -6,13 +6,15 @@ from .fixtures.auth import (
 from .fixtures.roles import (
     defined_role,
     role_with_permissions,
+    defined_role_by_client,
+    role_with_permissions_by_client,
 )
 
 from .fixtures.users import (
     defined_user,
     authenticate_defined_user,
     ready_user_client,
-    created_user,
+    created_user_by_client,
 )
 
 from .fixtures.categories import (
