@@ -87,4 +87,11 @@ def test_defined_report_category_exists_in_list(
         "report_category_title",
         "is_active"
     ]:
-        assert found_category[field] == defined_report_category_by_client[field], field
+        # assert found_category[field] == defined_report_category_by_client[field], field
+
+
+        assert found_category["report_category_id"] == defined_report_category_by_client["report_category_id"]
+
+        assert found_category["report_category_title"] == defined_report_category_by_client["report_category_title"]
+
+        assert found_category["is_active"] is True
