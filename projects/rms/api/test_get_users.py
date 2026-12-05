@@ -53,7 +53,7 @@ def test_get_users(ready_user_client):
 
 @pytest.mark.api
 def test_defined_user_exists_in_list(
-    authenticated_client,
+    authenticated_admin,
     created_user
 ):
 
@@ -62,7 +62,7 @@ def test_defined_user_exists_in_list(
 
     while url:
 
-        response = authenticated_client.get(url)
+        response = authenticated_admin.get(url)
 
         assert response.status_code == 200, response.text
 

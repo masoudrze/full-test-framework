@@ -5,7 +5,7 @@ from .auth import authenticate
 
 
 @pytest.fixture(scope="session")
-def defined_user(authenticated_client, role_with_permissions):
+def defined_user(authenticated_admin, role_with_permissions):
 
     payload = {
         "first_name": "QA",
@@ -17,7 +17,7 @@ def defined_user(authenticated_client, role_with_permissions):
         "role_ids": [role_with_permissions["role_id"]]
     }
 
-    response = authenticated_client.post(
+    response = authenticated_admin.post(
         "/RMS/v1/users",
         json=payload
     )

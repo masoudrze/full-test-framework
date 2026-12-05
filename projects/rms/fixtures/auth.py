@@ -65,7 +65,7 @@ def api_client():
 
 
 @pytest.fixture(scope="session")
-def authenticated_client():
+def authenticated_admin():
 
     client = create_api_client()
 

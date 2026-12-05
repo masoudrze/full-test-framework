@@ -3,11 +3,11 @@ from uuid import uuid4
 
 
 @pytest.fixture
-def defined_report_category(authenticated_client):
+def defined_report_category(authenticated_admin):
 
     report_category_title = f"QA-Report-Category-{uuid4().hex[:8]}"
 
-    response = authenticated_client.post(
+    response = authenticated_admin.post(
         "/RMS/v1/report_categories",
         json={
             "report_category_title": report_category_title,

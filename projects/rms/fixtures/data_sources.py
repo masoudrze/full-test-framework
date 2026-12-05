@@ -3,11 +3,11 @@ from uuid import uuid4
 
 
 @pytest.fixture
-def defined_data_source(authenticated_client):
+def defined_data_source(authenticated_admin):
 
     data_source_title = f"QA-DataSource-{uuid4().hex[:8]}"
 
-    response = authenticated_client.post(
+    response = authenticated_admin.post(
         "/RMS/v1/data_source",
         json={
             "data_source_title": data_source_title,
