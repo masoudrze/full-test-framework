@@ -4,7 +4,7 @@ from core.data_generator import generate_national_code
 from .auth import authenticate
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def defined_user(authenticated_client, role_with_permissions):
 
     payload = {
@@ -32,7 +32,7 @@ def defined_user(authenticated_client, role_with_permissions):
     }
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def authenticate_defined_user(api_client, defined_user):
 
     return authenticate(
@@ -42,7 +42,7 @@ def authenticate_defined_user(api_client, defined_user):
     )
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def ready_user_client(authenticate_defined_user, defined_user):
 
     new_password = "Aa123456"

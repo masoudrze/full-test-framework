@@ -53,7 +53,7 @@ def authenticate(client, username, password):
     return client
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def api_client():
 
     client = create_api_client()
