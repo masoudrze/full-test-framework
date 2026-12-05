@@ -19,6 +19,7 @@ from .fixtures.users import (
 
 from .fixtures.categories import (
     defined_report_category,
+    defined_report_category_by_client
 )
 
 from .fixtures.data_sources import (
