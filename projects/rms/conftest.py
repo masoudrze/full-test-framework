@@ -23,6 +23,7 @@ from .fixtures.categories import (
 
 from .fixtures.data_sources import (
     defined_data_source,
+    defined_data_source_by_client
 )
 
 
