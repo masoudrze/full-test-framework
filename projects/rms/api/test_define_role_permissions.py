@@ -2,12 +2,12 @@ import pytest
 
 
 @pytest.mark.api
-def test_define_role_permissions(authenticated_client, defined_role):
+def test_define_role_permissions(ready_user_client, defined_role):
 
     role_id = defined_role["role_id"]
     permission_ids = [4, 5, 6]
 
-    response = authenticated_client.patch(
+    response = ready_user_client.patch(
         f"/RMS/v1/roles/{role_id}/access",
         json={"permission_ids": permission_ids}
     )

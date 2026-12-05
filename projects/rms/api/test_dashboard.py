@@ -12,9 +12,9 @@ SCHEMA_PATH = (
 
 @pytest.mark.api
 @pytest.mark.smoke
-def test_get_dashboard(authenticated_client):
+def test_get_dashboard(ready_user_client):
 
-    response = authenticated_client.get(
+    response = ready_user_client.get(
         "/RMS/v1/dashboard_reports",
         params={
             "format": "json",

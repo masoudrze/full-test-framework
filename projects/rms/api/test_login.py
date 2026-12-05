@@ -3,9 +3,9 @@ import pytest
 
 @pytest.mark.api
 @pytest.mark.smoke
-def test_login_with_otp(authenticated_client):
+def test_login_with_otp(ready_user_client):
 
-    authorization = authenticated_client.session.headers.get(
+    authorization = ready_user_client.session.headers.get(
         "Authorization", ""
     )
 

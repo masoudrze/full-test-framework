@@ -4,7 +4,7 @@ from core.data_generator import generate_national_code
 
 
 @pytest.mark.api
-def test_define_user(authenticated_client):
+def test_define_user(ready_user_client):
 
     payload = {
         "first_name": "QA",
@@ -16,7 +16,7 @@ def test_define_user(authenticated_client):
         "role_ids": [1]
     }
 
-    response = authenticated_client.post(
+    response = ready_user_client.post(
         "/RMS/v1/users",
         json=payload,
     )

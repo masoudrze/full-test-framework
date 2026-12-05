@@ -2,11 +2,11 @@ import pytest
 
 
 @pytest.mark.api
-def test_change_report_category_activation(authenticated_client,defined_report_category):
+def test_change_report_category_activation(ready_user_client,defined_report_category):
     report_category_id = defined_report_category["report_category_id"]
     is_active = False
 
-    response = authenticated_client.patch(
+    response = ready_user_client.patch(
         f"/RMS/v1/report_categories/{report_category_id}/change_activation",
         json={"is_active" : is_active}
     )

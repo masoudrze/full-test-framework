@@ -3,12 +3,12 @@ from uuid import uuid4
 
 
 @pytest.mark.api
-def test_define_report_category(authenticated_client):
+def test_define_report_category(ready_user_client):
 
     report_category_title = f"QA-Report-Category-{uuid4().hex[:8]}"
     parent_category_id = None
 
-    response = authenticated_client.post(
+    response = ready_user_client.post(
         "/RMS/v1/report_categories",
         json={"report_category_title": report_category_title,
               "parent_category_id": parent_category_id
@@ -35,11 +35,11 @@ def test_define_report_category(authenticated_client):
 
 
 @pytest.mark.api
-def test_define_report_category_with_parent(authenticated_client,defined_report_category):
+def test_define_report_category_with_parent(ready_user_client,defined_report_category):
     parent_category_id = defined_report_category["report_category_id"]
     report_category_title = f"QA-Report-Category-with-parent-{uuid4().hex[:8]}"
 
-    response = authenticated_client.post(
+    response = ready_user_client.post(
         "/RMS/v1/report_categories",
         json={"report_category_title": report_category_title,
               "parent_category_id": parent_category_id

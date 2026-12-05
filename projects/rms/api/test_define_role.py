@@ -3,11 +3,11 @@ from uuid import uuid4
 
 
 @pytest.mark.api
-def test_define_role(authenticated_client):
+def test_define_role(ready_user_client):
 
     title = f"QA-Role-{uuid4().hex[:8]}"
 
-    response = authenticated_client.post(
+    response = ready_user_client.post(
         "/RMS/v1/roles",
         json={"title": title},
     )

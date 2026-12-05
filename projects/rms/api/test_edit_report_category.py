@@ -3,12 +3,12 @@ from uuid import uuid4
 
 
 @pytest.mark.api
-def test_edit_report_category(authenticated_client,defined_report_category):
+def test_edit_report_category(ready_user_client,defined_report_category):
     report_category_id = defined_report_category["report_category_id"]
     report_category_title = f"QA-Edited-Report-Category-{uuid4().hex[:8]}"
     parent_category_id = None
 
-    response = authenticated_client.patch(
+    response = ready_user_client.patch(
         f"/RMS/v1/report_categories/{report_category_id}",
         json={"report_category_title": report_category_title,
               "parent_category_id": parent_category_id

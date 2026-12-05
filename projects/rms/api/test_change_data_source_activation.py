@@ -2,11 +2,11 @@ import pytest
 
 
 @pytest.mark.api
-def test_change_role_activation(authenticated_client,defined_data_source):
+def test_change_role_activation(ready_user_client,defined_data_source):
     data_source_id = defined_data_source["data_source_id"]
     is_active = False
 
-    response = authenticated_client.patch(
+    response = ready_user_client.patch(
         f"/RMS/v1/data_source/{data_source_id}/change_activation",
         json={"is_active" : is_active}
     )

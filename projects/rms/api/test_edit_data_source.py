@@ -3,7 +3,7 @@ from uuid import uuid4
 
 
 @pytest.mark.api
-def test_edit_data_source(authenticated_client,defined_data_source):
+def test_edit_data_source(ready_user_client,defined_data_source):
     data_source_id = defined_data_source["data_source_id"]
     data_source_title = f"QA-Edited-Data-source-{uuid4().hex[:8]}"
     ip = "192.168.2.2"
@@ -13,7 +13,7 @@ def test_edit_data_source(authenticated_client,defined_data_source):
     service_name = "service_name2"
 
 
-    response = authenticated_client.patch(
+    response = ready_user_client.patch(
         f"/RMS/v1/data_source/{data_source_id}",
         json={
                 "data_source_title": data_source_title,
