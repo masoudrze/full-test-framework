@@ -5,7 +5,7 @@ from uuid import uuid4
 @pytest.fixture(scope="session")
 def defined_role(authenticated_client):
 
-    title = f"QABB-Role-{uuid4().hex[:8]}"
+    title = f"QA-Role-{uuid4().hex[:8]}"
 
     response = authenticated_client.post(
         "/RMS/v1/roles",
