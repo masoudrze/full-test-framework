@@ -1,0 +1,59 @@
+import pytest
+
+
+@pytest.mark.api
+def test_get_user_detail(
+    ready_user_client,
+    created_user_by_client
+):
+
+    user_id = created_user_by_client["user_id"]
+
+    response = ready_user_client.get(
+        f"/RMS/v1/users/{user_id}"
+    )
+
+    assert response.status_code == 200, response.text
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    data = body["Data"]
+
+    assert isinstance(data["user_id"], int)
+    assert data["user_id"] == user_id
+
+    for field in [
+        "first_name",
+        "last_name",
+        "national_code",
+        "mobile",
+        "user_name"
+    ]:
+        assert isinstance(data[field], str)
+        assert data[field] == created_user_by_client[field]
+
+    assert isinstance(data["is_active"], bool)
+    assert data["is_active"] is True
+
+    assert isinstance(data["j_create_date"], str)
+    assert isinstance(data["created_date"], str)
+    assert isinstance(data["created_by"], int)
+
+    assert isinstance(data["modified_by"], (int, type(None)))
+    assert isinstance(data["j_modified_date"], (str, type(None)))
+
+    assert isinstance(data["created_user_ip"], str)
+
+    for field in [
+        "roles",
+        "permissions",
+        "report_categories",
+        "reports"
+    ]:
+        assert isinstance(data[field], list)
+
+        for item in data[field]:
+            assert isinstance(item, str)
