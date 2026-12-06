@@ -15,6 +15,7 @@ from .fixtures.users import (
     authenticate_defined_user,
     ready_user_client,
     created_user_by_client,
+    independent_user_client,
 )
 
 from .fixtures.categories import (

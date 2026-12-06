@@ -1,7 +1,7 @@
 import pytest
 from uuid import uuid4
 from core.data_generator import generate_national_code
-from .auth import authenticate
+from .auth import authenticate, create_api_client
 
 
 @pytest.fixture(scope="session")
@@ -86,3 +86,21 @@ def created_user_by_client(ready_user_client):
     assert response.json()["Success"] is True
 
     return response.json()["Data"]
+
+
+@pytest.fixture
+def independent_user_client(created_user_by_client):
+
+    client = create_api_client()
+
+    try:
+        authenticate(
+            client,
+            created_user_by_client["user_name"],
+            "Test@123456"
+        )
+
+        yield client
+
+    finally:
+        client.close()

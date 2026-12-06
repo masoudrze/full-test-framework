@@ -3,9 +3,9 @@ import pytest
 
 @pytest.mark.api
 @pytest.mark.smoke
-def test_logout(ready_user_client):
+def test_logout(independent_user_client):
 
-    response = ready_user_client.post(
+    response = independent_user_client.post(
         "/RMS/v1/logout",
     )
 
