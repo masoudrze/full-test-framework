@@ -1,0 +1,41 @@
+import pytest
+
+
+@pytest.mark.api
+def test_get_data_source_detail(
+    ready_user_client,
+    defined_data_source_by_client
+):
+
+    data_source_id = defined_data_source_by_client["data_source_id"]
+
+    response = ready_user_client.get(
+        f"/RMS/v1/data_source/{data_source_id}"
+    )
+
+    assert response.status_code == 200, response.text
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    data = body["Data"]
+
+    assert isinstance(data["data_source_id"], int)
+    assert data["data_source_id"] == data_source_id
+
+    for field in [
+        "data_source_title",
+        "ip",
+        "port",
+        "user_name",
+        "service_name"
+    ]:
+        assert isinstance(data[field], str)
+        assert data[field] == defined_data_source_by_client[field]
+
+    assert isinstance(data["is_active"], bool)
+    assert data["is_active"] is True
+
+    assert "password" not in data
