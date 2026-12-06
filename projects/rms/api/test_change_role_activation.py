@@ -2,8 +2,8 @@ import pytest
 
 
 @pytest.mark.api
-def test_deactive_role(ready_user_client,defined_role):
-    role_id = defined_role["role_id"]
+def test_deactive_role(ready_user_client,role_with_permissions_by_client):
+    role_id = role_with_permissions_by_client["role_id"]
     is_active = False
 
     response = ready_user_client.patch(
@@ -34,8 +34,8 @@ def test_deactive_role(ready_user_client,defined_role):
 
 
 @pytest.mark.api
-def test_active_role(ready_user_client,defined_role):
-    role_id = defined_role["role_id"]
+def test_active_role(ready_user_client,role_with_permissions_by_client):
+    role_id = role_with_permissions_by_client["role_id"]
     is_active = True
 
     response = ready_user_client.patch(
