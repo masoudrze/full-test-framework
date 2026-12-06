@@ -1,0 +1,44 @@
+import pytest
+
+
+@pytest.mark.api
+def test_get_role_detail(
+    ready_user_client,
+    role_with_permissions_by_client
+):
+
+    role_id = role_with_permissions_by_client["role_id"]
+
+    response = ready_user_client.get(
+        f"/RMS/v1/roles/{role_id}"
+    )
+
+    assert response.status_code == 200, response.text
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    data = body["Data"]
+
+    assert isinstance(data["role_id"], int)
+    assert data["role_id"] == role_id
+
+    assert isinstance(data["title"], str)
+    assert data["title"] == role_with_permissions_by_client["title"]
+
+    assert isinstance(data["is_active"], bool)
+    assert data["is_active"] == role_with_permissions_by_client["is_active"]
+
+    assert isinstance(data["j_create_date"], str)
+    assert isinstance(data["created_by"], int)
+
+    assert isinstance(data["modified_by"], (int, type(None)))
+    assert isinstance(data["j_modified_date"], (str, type(None)))
+
+    assert isinstance(data["created_user_ip"], str)
+    assert isinstance(data["permissions"], list)
+
+    for permission in data["permissions"]:
+        assert isinstance(permission, str)
