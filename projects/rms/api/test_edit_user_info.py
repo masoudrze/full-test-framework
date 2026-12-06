@@ -1,0 +1,55 @@
+import pytest
+from core.data_generator import generate_national_code, generate_mobile
+
+
+@pytest.mark.api
+def test_edit_user_info(
+    ready_user_client,
+    created_user_by_client
+):
+
+    user_id = created_user_by_client["user_id"]
+
+    payload = {
+        "first_name": "Updated",
+        "last_name": "User",
+        "national_code": generate_national_code(),
+        "mobile": generate_mobile()
+    }
+
+    url = f"/RMS/v1/users/{user_id}"
+
+    response = ready_user_client.patch(
+        url,
+        json=payload
+    )
+
+    assert response.status_code == 200, response.text
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    data = body["Data"]
+
+    for field, expected in payload.items():
+        assert isinstance(data[field], str)
+        assert data[field] == expected
+
+    # Verify saved changes
+    response = ready_user_client.get(url)
+
+    assert response.status_code == 200, response.text
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    data = body["Data"]
+
+    assert data["user_id"] == user_id
+
+    for field, expected in payload.items():
+        assert data[field] == expected
