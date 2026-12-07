@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Data Source")
+@allure.story("Get Data Source Detail")
+@allure.title("Get Data Source Detail successfully")
 def test_get_data_source_detail(
     ready_user_client,
     defined_data_source_by_client

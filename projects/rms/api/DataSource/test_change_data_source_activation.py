@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Data Source")
+@allure.story("Deactivate Data Source")
+@allure.title("Deactivate Data Source successfully")
 def test_deactive_role(ready_user_client,defined_data_source):
     data_source_id = defined_data_source["data_source_id"]
     is_active = False
@@ -30,6 +35,10 @@ def test_deactive_role(ready_user_client,defined_data_source):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Data Source")
+@allure.story("Activate Data Source")
+@allure.title("Activate Data Source successfully")
 def test_active_role(ready_user_client,defined_data_source):
     data_source_id = defined_data_source["data_source_id"]
     is_active = True

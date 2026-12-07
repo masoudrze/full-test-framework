@@ -1,8 +1,13 @@
 import pytest
+import allure
 from uuid import uuid4
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Data Source")
+@allure.story("Define Data Source")
+@allure.title("Define Data Source successfully")
 def test_define_data_source(ready_user_client):
     data_source_title = f"QA-Data-source-{uuid4().hex[:8]}"
     ip = "192.168.1.1"
