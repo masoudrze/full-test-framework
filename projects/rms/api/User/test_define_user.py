@@ -1,9 +1,15 @@
 import pytest
+import allure
 from uuid import uuid4
 from core.data_generator import generate_national_code
 
 
+
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Define User")
+@allure.title("Define User successfully")
 def test_define_user(ready_user_client):
 
     payload = {

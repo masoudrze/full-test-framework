@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Dectivate User")
+@allure.title("Dectivate User successfully")
 def test_deactive_user(ready_user_client,created_user_by_client):
     user_id = created_user_by_client["user_id"]
     is_active = False
@@ -30,6 +35,10 @@ def test_deactive_user(ready_user_client,created_user_by_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Activate User")
+@allure.title("Activate User successfully")
 def test_active_user(ready_user_client,created_user_by_client):
     user_id = created_user_by_client["user_id"]
     is_active = True

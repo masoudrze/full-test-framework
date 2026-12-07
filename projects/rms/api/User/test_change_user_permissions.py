@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Change User Permissions")
+@allure.title("Change User permissions successfully")
 def test_change_user_permissions(
     ready_user_client,
     created_user_by_client

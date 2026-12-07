@@ -1,5 +1,12 @@
 import pytest
-import json
+import allure
+
+
+@pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Get User Permissions")
+@allure.title("Get User Permissions successfully")
 
 @pytest.mark.api
 def test_get_user_permissions(

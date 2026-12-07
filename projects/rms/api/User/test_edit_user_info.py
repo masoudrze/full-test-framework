@@ -1,8 +1,13 @@
 import pytest
+import allure
 from core.data_generator import generate_national_code, generate_mobile
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Edit User")
+@allure.title("Edit User successfully")
 def test_edit_user_info(
     ready_user_client,
     created_user_by_client

@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Get User Detail")
+@allure.title("Get User detail successfully")
 def test_get_user_detail(
     ready_user_client,
     created_user_by_client
