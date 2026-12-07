@@ -1,6 +1,11 @@
 import pytest
+import allure
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Authentication")
+@allure.story("Change password")
+@allure.title("Change password successfully")
 def test_change_password(independent_user_client):
 
     new_password = "Aa1234567"
