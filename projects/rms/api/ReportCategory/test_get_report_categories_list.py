@@ -1,7 +1,11 @@
 import pytest
-
+import allure
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Report Category")
+@allure.story("Get Report Categories list")
+@allure.title("Get report categories list successfully")
 def test_get_report_categories(ready_user_client):
 
     response = ready_user_client.get("/RMS/v1/report_categories")

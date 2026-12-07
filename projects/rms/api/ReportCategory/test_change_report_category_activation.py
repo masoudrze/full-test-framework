@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Report Category")
+@allure.story("Deactivate Report Category")
+@allure.title("Deactivate report category successfully")
 def test_deactive_report_category(ready_user_client,defined_report_category):
     report_category_id = defined_report_category["report_category_id"]
     is_active = False
@@ -29,6 +34,10 @@ def test_deactive_report_category(ready_user_client,defined_report_category):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Report Category")
+@allure.story("activate Report Category")
+@allure.title("activate report category successfully")
 def test_active_report_category(ready_user_client,defined_report_category):
     report_category_id = defined_report_category["report_category_id"]
     is_active = True

@@ -1,8 +1,13 @@
 import pytest
+import allure
 from uuid import uuid4
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Report Category")
+@allure.story("Define Report Category")
+@allure.title("Define report category successfully")
 def test_define_report_category(ready_user_client):
 
     report_category_title = f"QA-Report-Category-{uuid4().hex[:8]}"
