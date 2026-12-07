@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Role")
+@allure.story("Deactivate Role")
+@allure.title("Deactivate Role successfully")
 def test_deactive_role(ready_user_client,role_with_permissions_by_client):
     role_id = role_with_permissions_by_client["role_id"]
     is_active = False
@@ -34,6 +39,10 @@ def test_deactive_role(ready_user_client,role_with_permissions_by_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Role")
+@allure.story("Activate Role")
+@allure.title("Activate Role successfully")
 def test_active_role(ready_user_client,role_with_permissions_by_client):
     role_id = role_with_permissions_by_client["role_id"]
     is_active = True

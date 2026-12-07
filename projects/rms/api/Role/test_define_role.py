@@ -1,8 +1,12 @@
 import pytest
+import allure
 from uuid import uuid4
 
-
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Role")
+@allure.story("Define Role")
+@allure.title("Define Role successfully")
 def test_define_role(ready_user_client):
 
     title = f"QA-Role-{uuid4().hex[:8]}"

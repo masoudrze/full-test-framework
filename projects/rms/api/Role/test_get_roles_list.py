@@ -1,7 +1,12 @@
 import pytest
+import allure
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("Role")
+@allure.story("Get Role List")
+@allure.title("Get Role list successfully")
 def test_get_roles(ready_user_client):
 
     response = ready_user_client.get("/RMS/v1/roles")
