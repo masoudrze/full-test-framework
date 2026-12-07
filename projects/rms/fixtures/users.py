@@ -1,6 +1,6 @@
 import pytest
 from uuid import uuid4
-from core.data_generator import generate_national_code
+from core.data_generator import generate_national_code,generate_mobile
 from .auth import authenticate, create_api_client
 
 
@@ -11,7 +11,7 @@ def defined_user(authenticated_admin, role_with_permissions):
         "first_name": "QA",
         "last_name": "Test",
         "national_code": generate_national_code(),
-        "mobile": "09127712038",
+        "mobile": generate_mobile(),
         "user_name": f"qa_{uuid4().hex[:8]}",
         "password": "Test@123456",
         "role_ids": [role_with_permissions["role_id"]]
@@ -71,7 +71,7 @@ def created_user_by_client(ready_user_client):
         "first_name": "QA",
         "last_name": "Test",
         "national_code": generate_national_code(),
-        "mobile": "09127712038",
+        "mobile": generate_mobile(),
         "user_name": f"qa_{uuid4().hex[:8]}",
         "password": "Test@123456",
         "role_ids": [1]

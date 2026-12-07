@@ -18,6 +18,15 @@ def create_api_client():
     return client
 
 
+@pytest.fixture
+def unauthenticated_client():
+    client = create_api_client()
+    try:
+        yield client
+    finally:
+        client.close()
+
+
 def authenticate(client, username, password):
 
     login_response = client.post(

@@ -1,6 +1,7 @@
 from .fixtures.auth import (
     api_client,
     authenticated_admin,
+    unauthenticated_client,
 )
 
 from .fixtures.roles import (
