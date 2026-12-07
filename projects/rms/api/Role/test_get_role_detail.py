@@ -13,38 +13,42 @@ def test_get_role_detail(
     role_with_permissions_by_client
 ):
 
-    role_id = role_with_permissions_by_client["role_id"]
+    with allure.step("Prepare test data"):
+        role_id = role_with_permissions_by_client["role_id"]
 
-    response = ready_user_client.get(
-        f"/RMS/v1/roles/{role_id}"
-    )
+    with allure.step("Send GET request"):
+        response = ready_user_client.get(
+            f"/RMS/v1/roles/{role_id}"
+        )
 
-    assert response.status_code == 200, response.text
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200, response.text
 
-    body = response.json()
+    with allure.step("Validate response data"):
+        body = response.json()
 
-    assert body["Success"] is True
-    assert body["EniacResultCode"] == 0
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
 
-    data = body["Data"]
+        data = body["Data"]
 
-    assert isinstance(data["role_id"], int)
-    assert data["role_id"] == role_id
+        assert isinstance(data["role_id"], int)
+        assert data["role_id"] == role_id
 
-    assert isinstance(data["title"], str)
-    assert data["title"] == role_with_permissions_by_client["title"]
+        assert isinstance(data["title"], str)
+        assert data["title"] == role_with_permissions_by_client["title"]
 
-    assert isinstance(data["is_active"], bool)
-    assert data["is_active"] == role_with_permissions_by_client["is_active"]
+        assert isinstance(data["is_active"], bool)
+        assert data["is_active"] == role_with_permissions_by_client["is_active"]
 
-    assert isinstance(data["j_create_date"], str)
-    assert isinstance(data["created_by"], int)
+        assert isinstance(data["j_create_date"], str)
+        assert isinstance(data["created_by"], int)
 
-    assert isinstance(data["modified_by"], (int, type(None)))
-    assert isinstance(data["j_modified_date"], (str, type(None)))
+        assert isinstance(data["modified_by"], (int, type(None)))
+        assert isinstance(data["j_modified_date"], (str, type(None)))
 
-    assert isinstance(data["created_user_ip"], str)
-    assert isinstance(data["permissions"], list)
+        assert isinstance(data["created_user_ip"], str)
+        assert isinstance(data["permissions"], list)
 
-    for permission in data["permissions"]:
-        assert isinstance(permission, str)
+        for permission in data["permissions"]:
+            assert isinstance(permission, str)

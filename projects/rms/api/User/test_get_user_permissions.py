@@ -15,106 +15,110 @@ def test_get_user_permissions(
     created_user_by_client
 ):
 
-    user_id = created_user_by_client["user_id"]
+    with allure.step("Prepare test data"):
+        user_id = created_user_by_client["user_id"]
 
-    response = ready_user_client.get(
-        f"/RMS/v1/users/{user_id}/access"
-    )
+    with allure.step("Send GET request"):
+        response = ready_user_client.get(
+            f"/RMS/v1/users/{user_id}/access"
+        )
 
-    assert response.status_code == 200, response.text
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200, response.text
 
-    body = response.json()
+    with allure.step("Validate response data"):
+        body = response.json()
 
-    assert body["Success"] is True
-    assert body["EniacResultCode"] == 0
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
 
-    data = body["Data"]
+        data = body["Data"]
 
-    # print(json.dumps(data, indent=4, ensure_ascii=False))
-    # print("Available keys:", list(data.keys()))
+        # print(json.dumps(data, indent=4, ensure_ascii=False))
+        # print("Available keys:", list(data.keys()))
 
-    assert isinstance(data["user_id"], int)
-    assert data["user_id"] == user_id
+        assert isinstance(data["user_id"], int)
+        assert data["user_id"] == user_id
 
-    # roles = data["roles"]
-    role_ids = data["role_ids"]
+        # roles = data["roles"]
+        role_ids = data["role_ids"]
 
-    permissions = data["permissions"]
-    permission_ids = data["permission_ids"]
+        permissions = data["permissions"]
+        permission_ids = data["permission_ids"]
 
-    report_categories = data["report_categories"]
-    report_category_ids = data["report_category_ids"]
+        report_categories = data["report_categories"]
+        report_category_ids = data["report_category_ids"]
 
-    report_ids = data["report_ids"]
+        report_ids = data["report_ids"]
 
-    # Validate list types
-    for field in [
-        # "roles",
-        "role_ids",
-        "permissions",
-        "permission_ids",
-        "report_categories",
-        "report_category_ids",
-        "report_ids"
-    ]:
-        assert isinstance(data[field], list)
+        # Validate list types
+        for field in [
+            # "roles",
+            "role_ids",
+            "permissions",
+            "permission_ids",
+            "report_categories",
+            "report_category_ids",
+            "report_ids"
+        ]:
+            assert isinstance(data[field], list)
 
-    # Validate roles
-    assert set(role_ids) == {1}
+        # Validate roles
+        assert set(role_ids) == {1}
 
-    # Validate permissions
-    for permission in permissions:
+        # Validate permissions
+        for permission in permissions:
 
-        assert isinstance(permission["permission_id"], int)
-        assert permission["permission_id"] > 0
+            assert isinstance(permission["permission_id"], int)
+            assert permission["permission_id"] > 0
 
-        assert isinstance(permission["permission_english_title"], str)
-        assert isinstance(permission["permission_persian_title"], str)
+            assert isinstance(permission["permission_english_title"], str)
+            assert isinstance(permission["permission_persian_title"], str)
 
-        assert isinstance(permission["menu_english_title"], str)
-        assert isinstance(permission["menu_persian_title"], str)
+            assert isinstance(permission["menu_english_title"], str)
+            assert isinstance(permission["menu_persian_title"], str)
 
-        assert isinstance(permission["menu_code"], str)
-        assert isinstance(permission["parent_menu_code"], (str, type(None)))
+            assert isinstance(permission["menu_code"], str)
+            assert isinstance(permission["parent_menu_code"], (str, type(None)))
 
-    assert set(permission_ids).issubset({
-        permission["permission_id"]
-        for permission in permissions
-    })
+        assert set(permission_ids).issubset({
+            permission["permission_id"]
+            for permission in permissions
+        })
 
-    assert set(permission_ids) == set(range(4, 47))
+        assert set(permission_ids) == set(range(4, 47))
 
-    # Validate report categories
-    for category in report_categories:
+        # Validate report categories
+        for category in report_categories:
 
-        assert isinstance(category["report_category_id"], int)
-        assert category["report_category_id"] > 0
+            assert isinstance(category["report_category_id"], int)
+            assert category["report_category_id"] > 0
 
-        assert isinstance(category["report_category_title"], str)
-        assert isinstance(category["parent_category_id"], (int, type(None)))
+            assert isinstance(category["report_category_title"], str)
+            assert isinstance(category["parent_category_id"], (int, type(None)))
 
-        assert isinstance(category["reports"], list)
-        assert isinstance(category["children"], list)
+            assert isinstance(category["reports"], list)
+            assert isinstance(category["children"], list)
 
-        for report in category["reports"]:
+            for report in category["reports"]:
 
-            assert isinstance(report["report_id"], int)
-            assert report["report_id"] > 0
-            assert isinstance(report["report_title"], str)
-            assert isinstance(report["report_category_id"], int)
+                assert isinstance(report["report_id"], int)
+                assert report["report_id"] > 0
+                assert isinstance(report["report_title"], str)
+                assert isinstance(report["report_category_id"], int)
 
-            assert report["report_category_id"] == category["report_category_id"]
+                assert report["report_category_id"] == category["report_category_id"]
 
-    # Validate assigned IDs
-    for ids in [
-        role_ids,
-        permission_ids,
-        report_category_ids,
-        report_ids
-    ]:
+        # Validate assigned IDs
+        for ids in [
+            role_ids,
+            permission_ids,
+            report_category_ids,
+            report_ids
+        ]:
 
-        for item_id in ids:
-            assert isinstance(item_id, int)
-            assert item_id > 0
+            for item_id in ids:
+                assert isinstance(item_id, int)
+                assert item_id > 0
 
-        assert len(ids) == len(set(ids))
+            assert len(ids) == len(set(ids))

@@ -10,39 +10,42 @@ import allure
 @allure.severity(allure.severity_level.NORMAL)
 def test_get_roles(ready_user_client):
 
-    response = ready_user_client.get("/RMS/v1/roles")
+    with allure.step("Send GET request"):
+        response = ready_user_client.get("/RMS/v1/roles")
 
-    assert response.status_code == 200, response.text
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200, response.text
 
-    body = response.json()
+    with allure.step("Validate response data"):
+        body = response.json()
 
-    assert body["Success"] is True
-    assert body["EniacResultCode"] == 0
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
 
-    data = body["Data"]
+        data = body["Data"]
 
-    assert isinstance(data["count"], int)
-    assert data["count"] >= 0
+        assert isinstance(data["count"], int)
+        assert data["count"] >= 0
 
-    assert "next" in data
-    assert "previous" in data
+        assert "next" in data
+        assert "previous" in data
 
-    roles = data["results"]
+        roles = data["results"]
 
-    assert isinstance(roles, list)
-    assert len(roles) <= data["count"]
+        assert isinstance(roles, list)
+        assert len(roles) <= data["count"]
 
-    for role in roles:
+        for role in roles:
 
-        assert isinstance(role["role_id"], int)
-        assert role["role_id"] > 0
-        assert isinstance(role["title"], str)
-        assert isinstance(role["is_active"], bool)
-        assert isinstance(role["j_create_date"], str)
+            assert isinstance(role["role_id"], int)
+            assert role["role_id"] > 0
+            assert isinstance(role["title"], str)
+            assert isinstance(role["is_active"], bool)
+            assert isinstance(role["j_create_date"], str)
 
-    role_ids = [role["role_id"] for role in roles]
+        role_ids = [role["role_id"] for role in roles]
 
-    assert len(role_ids) == len(set(role_ids))
+        assert len(role_ids) == len(set(role_ids))
 
 
 @pytest.mark.api
@@ -51,38 +54,41 @@ def test_created_role_exists_in_list(
     role_with_permissions_by_client
 ):
 
-    url = "/RMS/v1/roles"
-    found_role = None
+    with allure.step("Prepare test data"):
+        url = "/RMS/v1/roles"
+        found_role = None
 
-    while url:
+    with allure.step("Search paginated API results"):
+        while url:
 
-        response = ready_user_client.get(url)
+            response = ready_user_client.get(url)
 
-        assert response.status_code == 200, response.text
+            assert response.status_code == 200, response.text
 
-        data = response.json()["Data"]
+            data = response.json()["Data"]
 
-        print("Expected ID:", role_with_permissions_by_client["role_id"])
-        print("Count:", data["count"])
-        print("Role IDs:", [r["role_id"] for r in data["results"]])
+            print("Expected ID:", role_with_permissions_by_client["role_id"])
+            print("Count:", data["count"])
+            print("Role IDs:", [r["role_id"] for r in data["results"]])
 
-        found_role = next(
-            (
-                role for role in data["results"]
-                if role["role_id"] == role_with_permissions_by_client["role_id"]
-            ),
-            None
-        )
+            found_role = next(
+                (
+                    role for role in data["results"]
+                    if role["role_id"] == role_with_permissions_by_client["role_id"]
+                ),
+                None
+            )
 
-        if found_role is not None:
-            break
+            if found_role is not None:
+                break
 
-        url = data["next"]
+            url = data["next"]
 
-    assert found_role is not None, "Created role not found"
+    with allure.step("Validate response data"):
+        assert found_role is not None, "Created role not found"
 
-    for field in [
-        "title",
-        "is_active"
-    ]:
-        assert found_role[field] == role_with_permissions_by_client[field], field
+        for field in [
+            "title",
+            "is_active"
+        ]:
+            assert found_role[field] == role_with_permissions_by_client[field], field

@@ -13,54 +13,58 @@ def test_get_role_permissions(
     role_with_permissions_by_client
 ):
 
-    role_id = role_with_permissions_by_client["role_id"]
+    with allure.step("Prepare test data"):
+        role_id = role_with_permissions_by_client["role_id"]
 
-    response = ready_user_client.get(
-        f"/RMS/v1/roles/{role_id}/access"
-    )
+    with allure.step("Send GET request"):
+        response = ready_user_client.get(
+            f"/RMS/v1/roles/{role_id}/access"
+        )
 
-    assert response.status_code == 200, response.text
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200, response.text
 
-    body = response.json()
+    with allure.step("Validate response data"):
+        body = response.json()
 
-    assert body["Success"] is True
-    assert body["EniacResultCode"] == 0
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
 
-    data = body["Data"]
+        data = body["Data"]
 
-    assert isinstance(data["role_id"], int)
-    assert data["role_id"] == role_id
+        assert isinstance(data["role_id"], int)
+        assert data["role_id"] == role_id
 
-    permissions = data["permissions"]
-    permission_ids = data["permission_ids"]
+        permissions = data["permissions"]
+        permission_ids = data["permission_ids"]
 
-    assert isinstance(permissions, list)
-    assert isinstance(permission_ids, list)
+        assert isinstance(permissions, list)
+        assert isinstance(permission_ids, list)
 
-    assert len(permissions) > 0
+        assert len(permissions) > 0
 
-    for permission in permissions:
+        for permission in permissions:
 
-        assert isinstance(permission["permission_id"], int)
-        assert permission["permission_id"] > 0
+            assert isinstance(permission["permission_id"], int)
+            assert permission["permission_id"] > 0
 
-        assert isinstance(permission["permission_english_title"], str)
-        assert isinstance(permission["permission_persian_title"], str)
+            assert isinstance(permission["permission_english_title"], str)
+            assert isinstance(permission["permission_persian_title"], str)
 
-        assert isinstance(permission["menu_english_title"], str)
-        assert isinstance(permission["menu_persian_title"], str)
+            assert isinstance(permission["menu_english_title"], str)
+            assert isinstance(permission["menu_persian_title"], str)
 
-        assert isinstance(permission["menu_code"], str)
-        assert isinstance(permission["parent_menu_code"], (str, type(None)))
+            assert isinstance(permission["menu_code"], str)
+            assert isinstance(permission["parent_menu_code"], (str, type(None)))
 
-    for permission_id in permission_ids:
-        assert isinstance(permission_id, int)
+        for permission_id in permission_ids:
+            assert isinstance(permission_id, int)
 
-    assert len(permission_ids) == len(set(permission_ids))
+        assert len(permission_ids) == len(set(permission_ids))
 
-    assert set(permission_ids) == {
-        permission["permission_id"]
-        for permission in permissions
-    }
+        assert set(permission_ids) == {
+            permission["permission_id"]
+            for permission in permissions
+        }
 
-    assert set(permission_ids) == set(range(4, 47))
+        assert set(permission_ids) == set(range(4, 47))

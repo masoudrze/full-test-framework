@@ -10,28 +10,32 @@ from uuid import uuid4
 @allure.title("Edit report category successfully")
 @allure.severity(allure.severity_level.CRITICAL)
 def test_edit_report_category(ready_user_client,defined_report_category):
-    report_category_id = defined_report_category["report_category_id"]
-    report_category_title = f"QA-Edited-Report-Category-{uuid4().hex[:8]}"
-    parent_category_id = None
+    with allure.step("Prepare test data"):
+        report_category_id = defined_report_category["report_category_id"]
+        report_category_title = f"QA-Edited-Report-Category-{uuid4().hex[:8]}"
+        parent_category_id = None
 
-    response = ready_user_client.patch(
-        f"/RMS/v1/report_categories/{report_category_id}",
-        json={"report_category_title": report_category_title,
-              "parent_category_id": parent_category_id
-              },
-    )
+    with allure.step("Send PATCH request"):
+        response = ready_user_client.patch(
+            f"/RMS/v1/report_categories/{report_category_id}",
+            json={"report_category_title": report_category_title,
+                  "parent_category_id": parent_category_id
+                  },
+        )
 
-    assert response.status_code == 200, response.text
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200, response.text
 
 
-    body = response.json()
+    with allure.step("Validate response data"):
+        body = response.json()
 
-    assert body["Success"] is True
-    assert body["EniacResultCode"] == 0
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
 
-    data = body["Data"]
+        data = body["Data"]
 
-    assert isinstance(data["report_category_id"], int)
-    assert data["report_category_id"] > 0
-    assert data["report_category_title"] == report_category_title
-    assert data["parent_category_id"] == parent_category_id
+        assert isinstance(data["report_category_id"], int)
+        assert data["report_category_id"] > 0
+        assert data["report_category_title"] == report_category_title
+        assert data["parent_category_id"] == parent_category_id

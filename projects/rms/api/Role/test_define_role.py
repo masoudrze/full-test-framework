@@ -10,24 +10,28 @@ from uuid import uuid4
 @allure.severity(allure.severity_level.CRITICAL)
 def test_define_role(ready_user_client):
 
-    title = f"QA-Role-{uuid4().hex[:8]}"
+    with allure.step("Prepare test data"):
+        title = f"QA-Role-{uuid4().hex[:8]}"
 
-    response = ready_user_client.post(
-        "/RMS/v1/roles",
-        json={"title": title},
-    )
+    with allure.step("Send POST request"):
+        response = ready_user_client.post(
+            "/RMS/v1/roles",
+            json={"title": title},
+        )
 
-    assert response.status_code == 201, response.text
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 201, response.text
 
 
-    body = response.json()
+    with allure.step("Validate response data"):
+        body = response.json()
 
-    assert body["Success"] is True
-    assert body["EniacResultCode"] == 0
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
 
-    data = body["Data"]
+        data = body["Data"]
 
-    assert isinstance(data["role_id"], int)
-    assert data["role_id"] > 0
-    assert data["title"] == title
-    assert data["is_active"] is True
+        assert isinstance(data["role_id"], int)
+        assert data["role_id"] > 0
+        assert data["title"] == title
+        assert data["is_active"] is True

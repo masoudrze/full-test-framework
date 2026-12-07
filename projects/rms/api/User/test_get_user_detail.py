@@ -13,53 +13,57 @@ def test_get_user_detail(
     created_user_by_client
 ):
 
-    user_id = created_user_by_client["user_id"]
+    with allure.step("Prepare test data"):
+        user_id = created_user_by_client["user_id"]
 
-    response = ready_user_client.get(
-        f"/RMS/v1/users/{user_id}"
-    )
+    with allure.step("Send GET request"):
+        response = ready_user_client.get(
+            f"/RMS/v1/users/{user_id}"
+        )
 
-    assert response.status_code == 200, response.text
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200, response.text
 
-    body = response.json()
+    with allure.step("Validate response data"):
+        body = response.json()
 
-    assert body["Success"] is True
-    assert body["EniacResultCode"] == 0
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
 
-    data = body["Data"]
+        data = body["Data"]
 
-    assert isinstance(data["user_id"], int)
-    assert data["user_id"] == user_id
+        assert isinstance(data["user_id"], int)
+        assert data["user_id"] == user_id
 
-    for field in [
-        "first_name",
-        "last_name",
-        "national_code",
-        "mobile",
-        "user_name"
-    ]:
-        assert isinstance(data[field], str)
-        assert data[field] == created_user_by_client[field]
+        for field in [
+            "first_name",
+            "last_name",
+            "national_code",
+            "mobile",
+            "user_name"
+        ]:
+            assert isinstance(data[field], str)
+            assert data[field] == created_user_by_client[field]
 
-    assert isinstance(data["is_active"], bool)
-    assert data["is_active"] is True
+        assert isinstance(data["is_active"], bool)
+        assert data["is_active"] is True
 
-    assert isinstance(data["j_create_date"], str)
-    assert isinstance(data["created_date"], str)
-    assert isinstance(data["created_by"], int)
+        assert isinstance(data["j_create_date"], str)
+        assert isinstance(data["created_date"], str)
+        assert isinstance(data["created_by"], int)
 
-    assert isinstance(data["modified_by"], (int, type(None)))
-    assert isinstance(data["j_modified_date"], (str, type(None)))
+        assert isinstance(data["modified_by"], (int, type(None)))
+        assert isinstance(data["j_modified_date"], (str, type(None)))
 
-    assert isinstance(data["created_user_ip"], str)
+        assert isinstance(data["created_user_ip"], str)
 
-    for field in [
-        "roles",
-        "permissions",
-        "report_categories",
-        "reports"
-    ]:
-        assert isinstance(data[field], list)
+        for field in [
+            "roles",
+            "permissions",
+            "report_categories",
+            "reports"
+        ]:
+            assert isinstance(data[field], list)
 
-        for item in data[field]:
-            assert isinstance(item, str)
+            for item in data[field]:
+                assert isinstance(item, str)

@@ -11,8 +11,10 @@ import allure
 @allure.severity(allure.severity_level.CRITICAL)
 def test_logout(independent_user_client):
 
-    response = independent_user_client.post(
-        "/RMS/v1/logout",
-    )
+    with allure.step("Send POST request"):
+        response = independent_user_client.post(
+            "/RMS/v1/logout",
+        )
 
-    assert response.status_code == 200
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200

@@ -20,14 +20,16 @@ SCHEMA_PATH = (
 @allure.severity(allure.severity_level.NORMAL)
 def test_get_dashboard(ready_user_client):
 
-    response = ready_user_client.get(
-        "/RMS/v1/dashboard_reports",
-        params={
-            "format": "json",
-            "limit": 10,
-            "offset": 0,
-        },
-    )
-
-    assert response.status_code == 200
-    assert_json_schema(response.json(), SCHEMA_PATH)
+    with allure.step("Send GET dashboard request"):
+        response = ready_user_client.get(
+            "/RMS/v1/dashboard_reports",
+            params={
+                "format": "json",
+                "limit": 10,
+                "offset": 0,
+            },
+        )
+    with allure.step("Validate HTTP status code"):
+        assert response.status_code == 200
+    with allure.step("Validate response JSON schema"):
+        assert_json_schema(response.json(), SCHEMA_PATH)
