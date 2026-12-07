@@ -8,6 +8,7 @@ from core.data_generator import generate_national_code, generate_mobile
 @allure.feature("User")
 @allure.story("Edit User")
 @allure.title("Edit User successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_edit_user_info(
     ready_user_client,
     created_user_by_client

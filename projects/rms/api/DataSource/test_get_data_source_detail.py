@@ -7,6 +7,7 @@ import allure
 @allure.feature("Data Source")
 @allure.story("Get Data Source Detail")
 @allure.title("Get Data Source Detail successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_data_source_detail(
     ready_user_client,
     defined_data_source_by_client

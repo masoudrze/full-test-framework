@@ -7,6 +7,7 @@ import allure
 @allure.feature("User")
 @allure.story("Get User list")
 @allure.title("Get User List successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_users(ready_user_client):
 
     response = ready_user_client.get("/RMS/v1/users")

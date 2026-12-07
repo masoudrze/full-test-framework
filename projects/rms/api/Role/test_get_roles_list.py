@@ -7,6 +7,7 @@ import allure
 @allure.feature("Role")
 @allure.story("Get Role List")
 @allure.title("Get Role list successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_roles(ready_user_client):
 
     response = ready_user_client.get("/RMS/v1/roles")

@@ -7,6 +7,7 @@ import allure
 @allure.feature("Role")
 @allure.story("Define Role Permissions")
 @allure.title("Define Role permissions successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_define_role_permissions(ready_user_client, defined_role):
 
     role_id = defined_role["role_id"]

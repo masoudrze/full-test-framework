@@ -6,6 +6,7 @@ import allure
 @allure.feature("Authentication")
 @allure.story("Change password")
 @allure.title("Change password successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_change_password(independent_user_client):
 
     new_password = "Aa1234567"

@@ -7,6 +7,7 @@ from uuid import uuid4
 @allure.feature("Role")
 @allure.story("Define Role")
 @allure.title("Define Role successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_define_role(ready_user_client):
 
     title = f"QA-Role-{uuid4().hex[:8]}"

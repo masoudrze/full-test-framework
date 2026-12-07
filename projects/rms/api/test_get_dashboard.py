@@ -17,6 +17,7 @@ SCHEMA_PATH = (
 @allure.feature("Dashboard")
 @allure.story("Get Dashboard")
 @allure.title("Get dashboard information successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_dashboard(ready_user_client):
 
     response = ready_user_client.get(

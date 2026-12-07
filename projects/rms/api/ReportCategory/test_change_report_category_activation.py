@@ -7,6 +7,7 @@ import allure
 @allure.feature("Report Category")
 @allure.story("Deactivate Report Category")
 @allure.title("Deactivate report category successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_deactive_report_category(ready_user_client,defined_report_category):
     report_category_id = defined_report_category["report_category_id"]
     is_active = False

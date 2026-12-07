@@ -7,6 +7,7 @@ import allure
 @allure.feature("Role")
 @allure.story("Deactivate Role")
 @allure.title("Deactivate Role successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_deactive_role(ready_user_client,role_with_permissions_by_client):
     role_id = role_with_permissions_by_client["role_id"]
     is_active = False

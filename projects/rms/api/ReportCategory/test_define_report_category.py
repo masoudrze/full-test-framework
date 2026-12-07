@@ -8,6 +8,7 @@ from uuid import uuid4
 @allure.feature("Report Category")
 @allure.story("Define Report Category")
 @allure.title("Define report category successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_define_report_category(ready_user_client):
 
     report_category_title = f"QA-Report-Category-{uuid4().hex[:8]}"

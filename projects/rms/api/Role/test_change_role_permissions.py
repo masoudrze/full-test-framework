@@ -7,6 +7,7 @@ import allure
 @allure.feature("Role")
 @allure.story("Change Role Permissions")
 @allure.title("Change Role permissions successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_change_role_permissions(
     ready_user_client,
     role_with_permissions_by_client

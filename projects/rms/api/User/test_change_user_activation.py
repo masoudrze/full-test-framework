@@ -7,6 +7,7 @@ import allure
 @allure.feature("User")
 @allure.story("Dectivate User")
 @allure.title("Dectivate User successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_deactive_user(ready_user_client,created_user_by_client):
     user_id = created_user_by_client["user_id"]
     is_active = False

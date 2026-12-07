@@ -7,6 +7,7 @@ import allure
 @allure.feature("User")
 @allure.story("Get User Detail")
 @allure.title("Get User detail successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_user_detail(
     ready_user_client,
     created_user_by_client

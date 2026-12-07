@@ -7,6 +7,7 @@ import allure
 @allure.feature("User")
 @allure.story("Get User Profile info")
 @allure.title("Get User profile info successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_user_profile(ready_user_client, defined_user):
 
     response = ready_user_client.get(

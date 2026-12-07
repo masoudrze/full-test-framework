@@ -7,6 +7,7 @@ import allure
 @allure.feature("Role")
 @allure.story("Get Role Permissions")
 @allure.title("Get Role permissions successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_role_permissions(
     ready_user_client,
     role_with_permissions_by_client

@@ -8,6 +8,7 @@ from uuid import uuid4
 @allure.feature("Data Source")
 @allure.story("Define Data Source")
 @allure.title("Define Data Source successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_define_data_source(ready_user_client):
     data_source_title = f"QA-Data-source-{uuid4().hex[:8]}"
     ip = "192.168.1.1"

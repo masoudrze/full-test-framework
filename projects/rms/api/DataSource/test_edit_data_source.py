@@ -8,6 +8,7 @@ from uuid import uuid4
 @allure.feature("Data Source")
 @allure.story("Edit Data Source")
 @allure.title("Edit Data Source successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_edit_data_source(ready_user_client,defined_data_source):
     data_source_id = defined_data_source["data_source_id"]
     data_source_title = f"QA-Edited-Data-source-{uuid4().hex[:8]}"

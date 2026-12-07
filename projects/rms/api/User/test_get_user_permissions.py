@@ -7,6 +7,7 @@ import allure
 @allure.feature("User")
 @allure.story("Get User Permissions")
 @allure.title("Get User Permissions successfully")
+@allure.severity(allure.severity_level.NORMAL)
 
 @pytest.mark.api
 def test_get_user_permissions(

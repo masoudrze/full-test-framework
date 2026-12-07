@@ -10,6 +10,7 @@ from core.data_generator import generate_national_code
 @allure.feature("User")
 @allure.story("Define User")
 @allure.title("Define User successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_define_user(ready_user_client):
 
     payload = {
