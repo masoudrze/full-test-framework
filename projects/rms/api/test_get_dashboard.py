@@ -1,4 +1,5 @@
 import pytest
+import allure
 from pathlib import Path
 from core.assertions import assert_json_schema
 
@@ -12,6 +13,10 @@ SCHEMA_PATH = (
 
 @pytest.mark.api
 @pytest.mark.smoke
+@allure.epic("RMS")
+@allure.feature("Dashboard")
+@allure.story("Get Dashboard")
+@allure.title("Get dashboard information successfully")
 def test_get_dashboard(ready_user_client):
 
     response = ready_user_client.get(
