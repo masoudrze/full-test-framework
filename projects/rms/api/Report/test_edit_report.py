@@ -1,0 +1,32 @@
+﻿from uuid import uuid4
+
+import pytest
+
+
+@pytest.mark.api
+def test_edit_report(ready_user_client, defined_report_by_client):
+    report = defined_report_by_client
+    report_id = report["report_id"]
+    payload = {
+        "report_title": f"QA-Edited-Report-{uuid4().hex[:8]}",
+        "query": report["query"] + " ",
+        "parameter": report["parameter"],
+        "description": "Updated report description",
+        "data_source": report["data_source"],
+        "report_category": report["report_category"],
+    }
+
+    response = ready_user_client.patch(
+        f"/RMS/v1/reports/{report_id}", json=payload
+    )
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    data = body["Data"]
+    assert data["report_id"] == report_id
+    for field, expected in payload.items():
+        assert data[field] == expected
+    assert data["is_active"] is True
