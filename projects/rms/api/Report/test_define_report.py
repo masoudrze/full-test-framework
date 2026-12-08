@@ -1,0 +1,93 @@
+from uuid import uuid4
+
+import pytest
+
+
+@pytest.mark.api
+def test_define_report(ready_user_client):
+
+    report_title = f"QA-Report-{uuid4().hex[:8]}"
+
+    payload = {
+        "report_title": report_title,
+        "query": (
+            "SELECT USER_ID, IS_ACTIVE, FIRST_NAME, LAST_NAME, "
+            "MOBILE, NATIONAL_CODE, USER_NAME, CREATED_BY, "
+            "CREATED_DATE, MODIFIED_BY, MODIFIED_DATE, "
+            "CREATED_USER_IP, FORCE_CHANGE_PASS "
+            "FROM REPORT_MANAGEMENT_SYSTEM.RMS_USER "
+            "WHERE ({IS_ACTIVE} IS NULL OR IS_ACTIVE = {IS_ACTIVE}) "
+            "AND ({FIRST_NAME} IS NULL OR FIRST_NAME = {FIRST_NAME}) "
+            "AND ({MOBILE} IS NULL OR MOBILE = {MOBILE}) "
+            "AND ({USER_NAME} IS NULL OR USER_NAME = {USER_NAME}) "
+            "AND ({CREATED_BY} IS NULL OR CREATED_BY = {CREATED_BY}) "
+            "AND ({CREATED_DATE} IS NULL OR ("
+            "CREATED_DATE >= TRUNC(CAST({CREATED_DATE} AS DATE)) "
+            "AND CREATED_DATE < TRUNC(CAST({CREATED_DATE} AS DATE)) + 1))"
+        ),
+        "parameter": [
+            {
+                "parameter_type": "int",
+                "parameter_persian_title": "IS_ACTIVE",
+                "parameter_english_title": "IS_ACTIVE",
+                "required": True,
+            },
+            {
+                "parameter_type": "string",
+                "parameter_persian_title": "FIRST_NAME",
+                "parameter_english_title": "FIRST_NAME",
+                "required": False,
+            },
+            {
+                "parameter_type": "string",
+                "parameter_persian_title": "MOBILE",
+                "parameter_english_title": "MOBILE",
+                "required": False,
+            },
+            {
+                "parameter_type": "string",
+                "parameter_persian_title": "USER_NAME",
+                "parameter_english_title": "USER_NAME",
+                "required": False,
+            },
+            {
+                "parameter_type": "int",
+                "parameter_persian_title": "CREATED_BY",
+                "parameter_english_title": "CREATED_BY",
+                "required": False,
+            },
+            {
+                "parameter_type": "date",
+                "parameter_persian_title": "CREATED_DATE",
+                "parameter_english_title": "CREATED_DATE",
+                "required": False,
+            },
+        ],
+        "description": "دریافت افراد",
+        "data_source": 1,
+        "report_category": 2,
+    }
+
+    response = ready_user_client.post(
+        "/RMS/v1/reports",
+        json=payload,
+    )
+
+    assert response.status_code == 201, response.text
+
+    body = response.json()
+
+    assert body["Success"] is True
+    assert body["EniacResultCode"] == 0
+
+    data = body["Data"]
+
+    assert isinstance(data["report_id"], int)
+    assert data["report_id"] > 0
+    assert data["report_title"] == payload["report_title"]
+    assert data["query"] == payload["query"]
+    assert data["parameter"] == payload["parameter"]
+    assert data["description"] == payload["description"]
+    assert data["data_source"] == payload["data_source"]
+    assert data["report_category"] == payload["report_category"]
+    assert data["is_active"] is True
