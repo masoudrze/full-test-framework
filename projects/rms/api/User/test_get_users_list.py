@@ -8,7 +8,7 @@ import allure
 @allure.story("Get User list")
 @allure.title("Get User List successfully")
 @allure.severity(allure.severity_level.NORMAL)
-def test_get_users(ready_user_client):
+def test_get_users_list(ready_user_client):
 
     with allure.step("Send GET request"):
         response = ready_user_client.get("/RMS/v1/users")
@@ -79,9 +79,6 @@ def test_defined_user_exists_in_list(
 
             data = response.json()["Data"]
 
-            print("Expected ID:", created_user_by_client["user_id"])
-            print("Count:", data["count"])
-            print("User IDs:", [u["user_id"] for u in data["results"]])
 
             found_user = next(
                 (

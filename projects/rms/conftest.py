@@ -29,4 +29,8 @@ from .fixtures.data_sources import (
     defined_data_source_by_client
 )
 
+from .fixtures.reports import (
+    defined_report,
+    defined_report_by_client
+)
 
