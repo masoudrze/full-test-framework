@@ -104,3 +104,61 @@ def independent_user_client(created_user_by_client):
 
     finally:
         client.close()
+
+
+
+
+@pytest.fixture
+def ready_user_with_report_access(
+    ready_user_client,
+    authenticated_admin,
+    defined_user,
+    defined_report_by_client
+):
+    user_id = defined_user["user_id"]
+    report_id = defined_report_by_client["report_id"]
+    category_id = defined_report_by_client["report_category"]
+
+    url = f"/RMS/v1/users/{user_id}/access"
+
+    response = authenticated_admin.get(url)
+
+    assert response.status_code == 200, response.text
+    assert response.json()["Success"] is True
+
+    data = response.json()["Data"]
+
+    original_access = {
+        "role_ids": data["role_ids"],
+        "permission_ids": data["permission_ids"],
+        "report_category_ids": data["report_category_ids"],
+        "report_ids": data["report_ids"]
+    }
+
+    payload = {
+        **original_access,
+        "report_category_ids": list(
+            set(data["report_category_ids"]) | {category_id}
+        ),
+        "report_ids": list(
+            set(data["report_ids"]) | {report_id}
+        )
+    }
+
+    try:
+        response = authenticated_admin.patch(url, json=payload)
+
+        assert response.status_code == 200, response.text
+        assert response.json()["Success"] is True
+        assert response.json()["EniacResultCode"] == 0
+
+        yield ready_user_client
+
+    finally:
+        response = authenticated_admin.patch(
+            url,
+            json=original_access
+        )
+
+        assert response.status_code == 200, response.text
+        assert response.json()["Success"] is True
