@@ -1,6 +1,8 @@
 import pytest
 from uuid import uuid4
 
+from core.config import settings
+
 
 @pytest.fixture
 def defined_data_source(authenticated_admin):
@@ -41,11 +43,11 @@ def defined_data_source_by_client(ready_user_client):
         "/RMS/v1/data_source",
         json={
             "data_source_title": data_source_title,
-            "ip": "192.168.1.1",
-            "port": "1234",
-            "user_name": "user",
-            "password": "password",
-            "service_name": "service_name"
+            "ip": settings.data_source_ip,
+            "port": settings.data_source_port,
+            "user_name": settings.data_source_username,
+            "password": settings.data_source_password,
+            "service_name": settings.data_source_service_name
         },
     )
 
