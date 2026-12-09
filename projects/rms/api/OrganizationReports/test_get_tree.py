@@ -7,9 +7,9 @@ import pytest
 @allure.feature("Organization Reports")
 @allure.story("Get Organization Reports Tree")
 @allure.title("Get organization reports tree successfully")
-def test_get_tree(authenticated_admin):
+def test_get_tree(ready_user_client):
     with allure.step("Send GET request"):
-        response = authenticated_admin.get("/RMS/v1/organization_reports/tree")
+        response = ready_user_client.get("/RMS/v1/organization_reports/tree")
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
