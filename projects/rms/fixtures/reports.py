@@ -86,7 +86,9 @@ def defined_report(authenticated_client):
 
 
 @pytest.fixture
-def defined_report_by_client(ready_user_client):
+def defined_report_by_client(
+    ready_user_client, defined_data_source_by_client, defined_report_category_by_client
+):
 
     report_title = f"QA-Report-{uuid4().hex[:8]}"
 
@@ -146,8 +148,8 @@ def defined_report_by_client(ready_user_client):
             },
         ],
         "description": "دریافت افراد",
-        "data_source": 1,
-        "report_category": 2,
+        "data_source": defined_data_source_by_client["data_source_id"],
+        "report_category": defined_report_category_by_client["report_category_id"],
     }
 
     response = ready_user_client.post(
