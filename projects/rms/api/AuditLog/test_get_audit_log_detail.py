@@ -1,3 +1,5 @@
+import json
+
 import allure
 import pytest
 
@@ -24,6 +26,8 @@ def test_get_audit_log_detail(ready_user_client):
         )
         assert response.status_code == 200, response.text
         body = response.json()
+        print("Audit log detail:")
+        print(json.dumps(body, ensure_ascii=False, indent=2))
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0
         data = body["Data"]
