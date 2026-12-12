@@ -1,9 +1,15 @@
+import allure
 from uuid import uuid4
 
 import pytest
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Report')
+@allure.story('Define Report')
+@allure.title('Define report successfully')
+@allure.severity(allure.severity_level.NORMAL)
 def test_define_report(ready_user_client):
 
     report_title = f"QA-Report-{uuid4().hex[:8]}"

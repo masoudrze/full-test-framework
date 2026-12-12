@@ -6,6 +6,7 @@ import pytest
 @allure.feature("Report Column Permissions")
 @allure.story("Delete Report Column Permission")
 @allure.title("Delete report column permission successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_delete_report_column_permissions(
     ready_user_client, defined_report_column_permission_by_client
 ):

@@ -258,6 +258,12 @@ Tests are organized using Allure decorators:
 @allure.severity(allure.severity_level.NORMAL)
 ```
 
+The hierarchy is **Epic → Feature → Story → Title**: all RMS API tests use the
+`RMS` epic, a module feature (Authentication, Audit Log, Dashboard, Data Source,
+Organization Reports, Permissions, Profile, Report Category, Report Column
+Permissions, Report, Role, or User), an operation story, and a scenario title.
+Severity is assigned per scenario according to its business impact.
+
 ### Severity Levels
 
 | Level | Description |
@@ -267,6 +273,25 @@ Tests are organized using Allure decorators:
 | NORMAL | Standard functional requirements |
 | MINOR | Low-impact functionality |
 | TRIVIAL | Minimal-impact issues |
+
+### Failure categories
+
+The root `categories.json` defines ordered Allure failure categories:
+Authentication Errors, Authorization Errors, Server Errors, Validation Errors,
+Connection and Timeout Errors, Assertion Failures, and Unexpected Errors.
+Specific message patterns take precedence over the general assertion and
+unexpected-error fallbacks. These patterns classify reported failure messages;
+they do not diagnose the underlying cause and an unrecognized message falls
+through to a broader category.
+
+At pytest session start the configuration is copied into the configured
+`--alluredir`, after Allure initializes its results directory. This also works
+when the default output directory is overridden; no copy is made if Allure
+output is disabled. The default directory is cleaned for normal test runs, so
+generate or serve the report after the run.
+
+Pytest uses `--import-mode=importlib` to collect same-named test modules in
+different API directories.
 
 ## Test Development Guidelines
 

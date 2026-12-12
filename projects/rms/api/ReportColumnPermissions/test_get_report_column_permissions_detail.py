@@ -7,6 +7,7 @@ import pytest
 @allure.feature("Report Column Permissions")
 @allure.story("Get Report Column Permission Detail")
 @allure.title("Get report column permission detail successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_get_report_column_permissions_detail(
     ready_user_client, defined_report_column_permission_by_client
 ):

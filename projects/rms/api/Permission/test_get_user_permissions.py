@@ -7,6 +7,7 @@ import pytest
 @allure.feature("Permissions")
 @allure.story("Get User Permissions")
 @allure.title("Get user permissions successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_get_user_permissions(ready_user_client):
     with allure.step("Get user permissions"):
         response = ready_user_client.get("/RMS/v1/permissions/user_permissions")

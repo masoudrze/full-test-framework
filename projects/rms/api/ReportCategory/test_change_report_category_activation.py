@@ -43,6 +43,7 @@ def test_deactive_report_category(ready_user_client,defined_report_category):
 @allure.feature("Report Category")
 @allure.story("activate Report Category")
 @allure.title("activate report category successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_active_report_category(ready_user_client,defined_report_category):
     with allure.step("Prepare test data"):
         report_category_id = defined_report_category["report_category_id"]

@@ -1,7 +1,13 @@
+import allure
 import pytest
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Report')
+@allure.story('Get Reports List')
+@allure.title('Get reports list successfully')
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_reports_list(ready_user_client):
 
     response = ready_user_client.get("/RMS/v1/reports")
@@ -31,6 +37,11 @@ def test_get_reports_list(ready_user_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Report')
+@allure.story('Get Report List')
+@allure.title('Defined report exists in list')
+@allure.severity(allure.severity_level.NORMAL)
 def test_defined_report_exists_in_list(
     ready_user_client, defined_report_by_client
 ):

@@ -61,6 +61,11 @@ def test_get_users_list(ready_user_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('User')
+@allure.story('Get User List')
+@allure.title('Defined user exists in list')
+@allure.severity(allure.severity_level.NORMAL)
 def test_defined_user_exists_in_list(
     ready_user_client,
     created_user_by_client

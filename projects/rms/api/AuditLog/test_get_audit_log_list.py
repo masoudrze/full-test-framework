@@ -7,6 +7,7 @@ import pytest
 @allure.feature("Audit Log")
 @allure.story("Get Audit Log List")
 @allure.title("Get audit log list successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_audit_log_list(ready_user_client):
     with allure.step("Get audit log list"):
         response = ready_user_client.get("/RMS/v1/audit_log")

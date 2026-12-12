@@ -4,7 +4,7 @@ import allure
 
 @pytest.mark.api
 @allure.epic("RMS")
-@allure.feature("User")
+@allure.feature('Profile')
 @allure.story("Get User Profile info")
 @allure.title("Get User profile info successfully")
 @allure.severity(allure.severity_level.NORMAL)

@@ -7,6 +7,7 @@ import pytest
 @allure.feature("Organization Reports")
 @allure.story("Get Organization Report Form")
 @allure.title("Get organization report form successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_organization_reports_form(
     ready_user_with_report_access, defined_report_by_client
 ):

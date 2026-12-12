@@ -7,6 +7,7 @@ import pytest
 @allure.feature("Organization Reports")
 @allure.story("Get Organization Reports Tree")
 @allure.title("Get organization reports tree successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_tree(ready_user_client):
     with allure.step("Send GET request"):
         response = ready_user_client.get("/RMS/v1/organization_reports/tree")

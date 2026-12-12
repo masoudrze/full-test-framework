@@ -44,6 +44,7 @@ def test_deactive_user(ready_user_client,created_user_by_client):
 @allure.feature("User")
 @allure.story("Activate User")
 @allure.title("Activate User successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_active_user(ready_user_client,created_user_by_client):
     with allure.step("Prepare test data"):
         user_id = created_user_by_client["user_id"]

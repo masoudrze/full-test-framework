@@ -52,6 +52,11 @@ def test_get_report_categories(ready_user_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Report Category')
+@allure.story('Get Report Category List')
+@allure.title('Defined report category exists in list')
+@allure.severity(allure.severity_level.NORMAL)
 def test_defined_report_category_exists_in_list(
     ready_user_client,
     defined_report_category_by_client

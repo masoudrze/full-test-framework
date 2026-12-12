@@ -7,6 +7,7 @@ import pytest
 @allure.feature("Organization Reports")
 @allure.story("Execute Report")
 @allure.title("Execute report successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_execute_report(ready_user_with_report_access, defined_report_by_client):
     report_id = defined_report_by_client["report_id"]
 

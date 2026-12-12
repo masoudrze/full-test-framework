@@ -11,7 +11,8 @@ import pytest
 @allure.epic("RMS")
 @allure.feature("Organization Reports")
 @allure.story("Export Report XLSX")
-@allure.title("Export report successfully")
+@allure.title("Export report as XLSX successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_export_report_xlsx(ready_user_with_report_access, defined_report_by_client):
     report_id = defined_report_by_client["report_id"]
     media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -46,7 +47,8 @@ def test_export_report_xlsx(ready_user_with_report_access, defined_report_by_cli
 @allure.epic("RMS")
 @allure.feature("Organization Reports")
 @allure.story("Export Report CSV")
-@allure.title("Export report successfully")
+@allure.title("Export report as CSV successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_export_report_csv(ready_user_with_report_access, defined_report_by_client):
     report_id = defined_report_by_client["report_id"]
     media_type = "application/octet-stream"
@@ -80,7 +82,8 @@ def test_export_report_csv(ready_user_with_report_access, defined_report_by_clie
 @allure.epic("RMS")
 @allure.feature("Organization Reports")
 @allure.story("Export Report TXT")
-@allure.title("Export report successfully")
+@allure.title("Export report as TXT successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_export_report_txt(ready_user_with_report_access, defined_report_by_client):
     report_id = defined_report_by_client["report_id"]
     media_type = "application/octet-stream"

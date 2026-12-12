@@ -48,6 +48,7 @@ def test_deactive_role(ready_user_client,role_with_permissions_by_client):
 @allure.feature("Role")
 @allure.story("Activate Role")
 @allure.title("Activate Role successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_active_role(ready_user_client,role_with_permissions_by_client):
     with allure.step("Prepare test data"):
         role_id = role_with_permissions_by_client["role_id"]

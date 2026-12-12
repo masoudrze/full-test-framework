@@ -1,7 +1,13 @@
-﻿import pytest
+﻿import allure
+import pytest
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Report')
+@allure.story('Get Report Detail')
+@allure.title('Get report detail successfully')
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_report_detail(ready_user_client, defined_report_by_client):
     report_id = defined_report_by_client["report_id"]
 

@@ -45,6 +45,11 @@ def test_define_report_category(ready_user_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Report Category')
+@allure.story('Define Report Category With Parent')
+@allure.title('Define report category with parent successfully')
+@allure.severity(allure.severity_level.NORMAL)
 def test_define_report_category_with_parent(ready_user_client,defined_report_category):
     with allure.step("Prepare test data"):
         parent_category_id = defined_report_category["report_category_id"]

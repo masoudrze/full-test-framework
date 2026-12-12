@@ -1,9 +1,15 @@
-﻿from uuid import uuid4
+﻿import allure
+from uuid import uuid4
 
 import pytest
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Report')
+@allure.story('Edit Report')
+@allure.title('Edit report successfully')
+@allure.severity(allure.severity_level.NORMAL)
 def test_edit_report(ready_user_client, defined_report_by_client):
     report = defined_report_by_client
     report_id = report["report_id"]

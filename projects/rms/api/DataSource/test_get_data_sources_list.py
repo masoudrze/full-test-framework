@@ -57,6 +57,11 @@ def test_get_data_sources(ready_user_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Data Source')
+@allure.story('Get Data Source List')
+@allure.title('Defined data source exists in list')
+@allure.severity(allure.severity_level.NORMAL)
 def test_defined_data_source_exists_in_list(
     authenticated_admin,
     defined_data_source_by_client

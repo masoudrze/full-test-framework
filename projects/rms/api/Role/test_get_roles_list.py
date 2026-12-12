@@ -49,6 +49,11 @@ def test_get_roles(ready_user_client):
 
 
 @pytest.mark.api
+@allure.epic("RMS")
+@allure.feature('Role')
+@allure.story('Created Role Exists In List')
+@allure.title('Created role exists in list successfully')
+@allure.severity(allure.severity_level.NORMAL)
 def test_created_role_exists_in_list(
     ready_user_client,
     role_with_permissions_by_client

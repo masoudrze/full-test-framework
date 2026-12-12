@@ -44,6 +44,7 @@ def test_deactive_role(ready_user_client,defined_data_source):
 @allure.feature("Data Source")
 @allure.story("Activate Data Source")
 @allure.title("Activate Data Source successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_active_role(ready_user_client,defined_data_source):
     with allure.step("Prepare test data"):
         data_source_id = defined_data_source["data_source_id"]

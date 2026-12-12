@@ -7,6 +7,7 @@ import pytest
 @allure.feature("Report")
 @allure.story("Get Report Form Options")
 @allure.title("Get report form options successfully")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_report_form_options(
     ready_user_client, defined_data_source_by_client, defined_report_category_by_client
 ):

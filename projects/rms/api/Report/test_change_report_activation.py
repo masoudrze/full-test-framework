@@ -34,6 +34,7 @@ def test_deactive_report(ready_user_client, defined_report_by_client):
 @allure.feature("Report")
 @allure.story("Activate Report")
 @allure.title("Activate report successfully")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_active_report(ready_user_client, defined_report_by_client):
     with allure.step("Prepare inactive report"):
         report_id = defined_report_by_client["report_id"]
