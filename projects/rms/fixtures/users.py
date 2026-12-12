@@ -59,6 +59,7 @@ def ready_user_client(authenticate_defined_user, defined_user):
     assert response.status_code == 200, response.text
     assert response.json()["Success"] is True
 
+    defined_user["password"] = new_password
     return authenticate_defined_user
 
 
@@ -113,52 +114,25 @@ def ready_user_with_report_access(
     ready_user_client,
     authenticated_admin,
     defined_user,
-    defined_report_by_client
+    defined_report_by_client,
+    role_with_permissions,
 ):
-    user_id = defined_user["user_id"]
-    report_id = defined_report_by_client["report_id"]
-    category_id = defined_report_by_client["report_category"]
-
-    url = f"/RMS/v1/users/{user_id}/access"
-
-    response = authenticated_admin.get(url)
-
+    response = authenticated_admin.patch(
+        f"/RMS/v1/users/{defined_user['user_id']}/access",
+        json={
+            "role_ids": [role_with_permissions["role_id"]],
+            "report_category_ids": [defined_report_by_client["report_category"]],
+            "report_ids": [defined_report_by_client["report_id"]],
+        },
+    )
     assert response.status_code == 200, response.text
     assert response.json()["Success"] is True
+    assert response.json()["EniacResultCode"] == 0
+    access = response.json()["Data"]
+    assert role_with_permissions["role_id"] in access["role_ids"]
+    assert defined_report_by_client["report_category"] in access["report_category_ids"]
+    assert defined_report_by_client["report_id"] in access["report_ids"]
 
-    data = response.json()["Data"]
-
-    original_access = {
-        "role_ids": data["role_ids"],
-        "permission_ids": data["permission_ids"],
-        "report_category_ids": data["report_category_ids"],
-        "report_ids": data["report_ids"]
-    }
-
-    payload = {
-        **original_access,
-        "report_category_ids": list(
-            set(data["report_category_ids"]) | {category_id}
-        ),
-        "report_ids": list(
-            set(data["report_ids"]) | {report_id}
-        )
-    }
-
-    try:
-        response = authenticated_admin.patch(url, json=payload)
-
-        assert response.status_code == 200, response.text
-        assert response.json()["Success"] is True
-        assert response.json()["EniacResultCode"] == 0
-
-        yield ready_user_client
-
-    finally:
-        response = authenticated_admin.patch(
-            url,
-            json=original_access
-        )
-
-        assert response.status_code == 200, response.text
-        assert response.json()["Success"] is True
+    return authenticate(
+        ready_user_client, defined_user["user_name"], defined_user["password"]
+    )
