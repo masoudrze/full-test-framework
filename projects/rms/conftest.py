@@ -35,3 +35,8 @@ from .fixtures.reports import (
     defined_report_by_client
 )
 
+from .fixtures.report_column_permission import (
+    defined_report_column_permission,
+    defined_report_column_permission_by_client,
+)
+
