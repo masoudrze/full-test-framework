@@ -4,7 +4,7 @@ import pytest
 
 
 @pytest.fixture
-def defined_report(authenticated_client):
+def defined_report(authenticated_admin):
 
     report_title = f"QA-Report-{uuid4().hex[:8]}"
 
@@ -68,7 +68,7 @@ def defined_report(authenticated_client):
         "report_category": 2,
     }
 
-    response = authenticated_client.post(
+    response = authenticated_admin.post(
         "/RMS/v1/reports",
         json=payload,
     )
