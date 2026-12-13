@@ -1,7 +1,6 @@
 import pytest
 import allure
-from uuid import uuid4
-from core.data_generator import generate_national_code, generate_mobile
+from core.data_generator import generate_user_identity
 
 
 
@@ -17,9 +16,7 @@ def test_define_user(ready_user_client):
         payload = {
             "first_name": "QA",
             "last_name": "Test",
-            "national_code": generate_national_code(),
-            "mobile": generate_mobile(),
-            "user_name": f"qa_{uuid4().hex[:8]}",
+            **generate_user_identity(),
             "password": "Test@123456",
             "role_ids": [1]
         }
