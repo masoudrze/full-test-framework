@@ -1,5 +1,5 @@
 import allure
-from uuid import uuid4
+from core.data_generator import generate_title
 
 import pytest
 
@@ -12,7 +12,7 @@ import pytest
 @allure.severity(allure.severity_level.NORMAL)
 def test_define_report(ready_user_client):
 
-    report_title = f"QA-Report-{uuid4().hex[:8]}"
+    report_title = generate_title("Report")
 
     payload = {
         "report_title": report_title,
