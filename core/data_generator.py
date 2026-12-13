@@ -2,10 +2,15 @@ import random
 from uuid import uuid4
 
 
-def generate_national_code():
-    digits = [random.randint(0, 9) for _ in range(9)]
+def generate_national_code() -> str:
+    while True:
+        digits = [random.randint(0, 9) for _ in range(9)]
+
+        if len(set(digits)) > 1:
+            break
 
     total = sum(digit * (10 - i) for i, digit in enumerate(digits))
+
     remainder = total % 11
 
     check_digit = remainder if remainder < 2 else 11 - remainder
