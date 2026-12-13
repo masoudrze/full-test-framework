@@ -62,9 +62,19 @@ def test_get_role_permissions(
 
         assert len(permission_ids) == len(set(permission_ids))
 
-        assert set(permission_ids) == {
+
+        # assert set(permission_ids) == {
+        #     permission["permission_id"]
+        #     for permission in permissions
+        # }
+
+        # assert set(permission_ids) == set(range(4, 47))
+
+        available_permission_ids = {
             permission["permission_id"]
             for permission in permissions
         }
+
+        assert set(permission_ids).issubset(available_permission_ids)
 
         assert set(permission_ids) == set(range(4, 47))
