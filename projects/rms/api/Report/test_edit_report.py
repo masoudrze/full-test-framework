@@ -1,5 +1,5 @@
 ﻿import allure
-from uuid import uuid4
+from core.data_generator import generate_title
 
 import pytest
 
@@ -14,7 +14,7 @@ def test_edit_report(ready_user_client, defined_report_by_client):
     report = defined_report_by_client
     report_id = report["report_id"]
     payload = {
-        "report_title": f"QA-Edited-Report-{uuid4().hex[:8]}",
+        "report_title": generate_title("Edited-Report"),
         "query": report["query"] + " ",
         "parameter": report["parameter"],
         "description": "Updated report description",
