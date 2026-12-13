@@ -24,6 +24,7 @@ artifacts/screenshots/*
 !artifacts/reports/.gitkeep
 !artifacts/screenshots/.gitkeep
 artifacts/allure-results/
+artifacts/unit-allure-results/
 
 # Allure artifacts
 allure-results/

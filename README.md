@@ -91,3 +91,128 @@ user_identity = generate_user_identity()
 ```bash
 python -m pytest tests/unit/test_data_generator.py -v
 ```
+
+
+## Allure Report History
+
+The framework supports automatic Allure report generation,
+historical test results, trend analysis, and incremental build numbering.
+
+### Features
+
+- Automatic report generation after test execution
+- Historical test result preservation
+- Automatic build numbering
+- Executor information generation
+- History and duration trend charts
+- Report generation for passed and failed tests
+- Pytest exit code preservation
+- Error handling for missing results and Allure CLI failures
+
+### Prerequisites
+
+- Allure CLI 2.x
+- Java
+- allure-pytest
+
+Verify the installation:
+
+```bash
+allure --version
+java -version
+```
+
+### Running All API Tests
+
+```bash
+python scripts/run_tests.py
+```
+
+### Running a Specific Test Suite
+
+```bash
+python scripts/run_tests.py projects/rms/api/Authentication
+```
+
+### Running a Specific Test
+
+```bash
+python scripts/run_tests.py projects/rms/api/Authentication/test_login.py
+```
+
+### Opening the Allure Report
+
+```bash
+allure open allure-report
+```
+
+### Report Generation Workflow
+
+1. Execute tests using pytest.
+2. Collect fresh Allure results.
+3. Copy history from the previous report.
+4. Calculate the next build number.
+5. Generate executor.json.
+6. Generate the new Allure report.
+
+### Directory Structure
+
+| Path | Description |
+|---|---|
+| scripts/run_tests.py | Test execution runner |
+| scripts/generate_allure_report.py | Report and history management |
+| allure-results/ | Current execution results |
+| allure-report/ | Generated HTML report |
+| allure-report/history/ | Historical test data |
+| allure-results/executor.json | Execution metadata |
+
+### History Management
+
+Historical data is automatically transferred from
+`allure-report/history` to `allure-results/history`
+before generating a new report.
+
+The first execution initializes the history.
+Subsequent executions update the trend charts and build number.
+
+History is stored locally and excluded from Git.
+
+Do not delete the allure-report directory unless you intend
+to reset the execution history.
+
+### Running Reporting Unit Tests
+
+```bash
+python -m pytest tests/unit/test_allure_history.py tests/unit/test_run_tests.py -v --alluredir=artifacts/unit-allure-results
+```
+
+The reporting module includes 34 unit tests covering:
+
+- History initialization and migration
+- Build number calculation
+- Executor metadata generation
+- Report generation
+- Test runner behavior
+- Exit code handling
+- Error handling
+
+### Exit Code Handling
+
+| Pytest Exit Code | Description | Generate Report |
+|---|---|---|
+| 0 | All tests passed | Yes |
+| 1 | Tests failed | Yes |
+| 2 | Execution interrupted | No |
+| 3 | Internal error | No |
+| 4 | Usage error | No |
+| 5 | No tests collected | No |
+
+If report generation fails after a successful test execution,
+the runner returns exit code 1.
+
+### Important Notes
+
+- Use scripts/run_tests.py to automatically maintain report history.
+- Direct pytest execution does not automatically generate an HTML report.
+- Unit test results should be stored separately from API test results.
+- CI/CD environments require persistent storage for report history.
