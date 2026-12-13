@@ -1,11 +1,11 @@
 import pytest
-from uuid import uuid4
+from core.data_generator import generate_title
 
 
 @pytest.fixture
 def defined_report_category(authenticated_admin):
 
-    report_category_title = f"QA-Report-Category-{uuid4().hex[:8]}"
+    report_category_title = generate_title("Report-Category")
 
     response = authenticated_admin.post(
         "/RMS/v1/report_categories",
@@ -30,7 +30,7 @@ def defined_report_category(authenticated_admin):
 @pytest.fixture
 def defined_report_category_by_client(ready_user_client):
 
-    report_category_title = f"QA-Report-Category-{uuid4().hex[:8]}"
+    report_category_title = generate_title("Report-Category")
 
     response = ready_user_client.post(
         "/RMS/v1/report_categories",
