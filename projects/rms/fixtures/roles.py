@@ -1,11 +1,12 @@
 import pytest
-from uuid import uuid4
+from core.data_generator import generate_title
+
 
 
 @pytest.fixture(scope="session")
 def defined_role(authenticated_admin):
 
-    title = f"QA-Role-{uuid4().hex[:8]}"
+    title = generate_title("Role")
 
     response = authenticated_admin.post(
         "/RMS/v1/roles",
@@ -45,7 +46,7 @@ def role_with_permissions(authenticated_admin, defined_role):
 @pytest.fixture(scope="session")
 def defined_role_by_client(ready_user_client):
 
-    title = f"QA-Role-{uuid4().hex[:8]}"
+    title = generate_title("Role")
 
     response = ready_user_client.post(
         "/RMS/v1/roles",
