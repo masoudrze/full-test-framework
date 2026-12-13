@@ -1,6 +1,6 @@
 import pytest
 import allure
-from uuid import uuid4
+from core.data_generator import generate_title
 
 
 @pytest.mark.api
@@ -12,7 +12,7 @@ from uuid import uuid4
 def test_edit_report_category(ready_user_client,defined_report_category):
     with allure.step("Prepare test data"):
         report_category_id = defined_report_category["report_category_id"]
-        report_category_title = f"QA-Edited-Report-Category-{uuid4().hex[:8]}"
+        report_category_title = generate_title("Edited-Report-Category")
         parent_category_id = None
 
     with allure.step("Send PATCH request"):
