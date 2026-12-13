@@ -1,6 +1,6 @@
 import pytest
 import allure
-from uuid import uuid4
+from core.data_generator import generate_title
 
 @pytest.mark.api
 @allure.epic("RMS")
@@ -11,7 +11,7 @@ from uuid import uuid4
 def test_define_role(ready_user_client):
 
     with allure.step("Prepare test data"):
-        title = f"QA-Role-{uuid4().hex[:8]}"
+        title = generate_title("Role")
 
     with allure.step("Send POST request"):
         response = ready_user_client.post(
