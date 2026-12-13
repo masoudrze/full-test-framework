@@ -1,4 +1,5 @@
 import random
+from uuid import uuid4
 
 
 def generate_national_code():
@@ -17,3 +18,20 @@ def generate_mobile():
     return "0912" + "".join(
         str(random.randint(0, 9)) for _ in range(7)
     )
+
+
+
+def generate_username() -> str:
+    return f"qa_{uuid4().hex[:8]}"
+
+
+def generate_title(entity: str) -> str:
+    return f"QA-{entity}-{uuid4().hex[:8]}"
+
+
+def generate_user_identity() -> dict[str, str]:
+    return {
+        "national_code": generate_national_code(),
+        "mobile": generate_mobile(),
+        "user_name": generate_username(),
+    }
