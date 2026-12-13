@@ -1,4 +1,4 @@
-from uuid import uuid4
+from core.data_generator import generate_title
 
 import pytest
 
@@ -6,7 +6,7 @@ import pytest
 @pytest.fixture
 def defined_report(authenticated_admin):
 
-    report_title = f"QA-Report-{uuid4().hex[:8]}"
+    report_title = generate_title("Report")
 
     payload = {
         "report_title": report_title,
@@ -90,7 +90,7 @@ def defined_report_by_client(
     ready_user_client, defined_data_source_by_client, defined_report_category_by_client
 ):
 
-    report_title = f"QA-Report-{uuid4().hex[:8]}"
+    report_title = generate_title("Report")
 
     payload = {
         "report_title": report_title,
