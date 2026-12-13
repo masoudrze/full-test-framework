@@ -1,6 +1,6 @@
 import pytest
 import allure
-from uuid import uuid4
+from core.data_generator import generate_title
 
 
 @pytest.mark.api
@@ -11,7 +11,7 @@ from uuid import uuid4
 @allure.severity(allure.severity_level.CRITICAL)
 def test_define_data_source(ready_user_client):
     with allure.step("Prepare test data"):
-        data_source_title = f"QA-Data-source-{uuid4().hex[:8]}"
+        data_source_title = generate_title("Data-source")
         ip = "192.168.1.1"
         port = "1234"
         user_name = "user"
