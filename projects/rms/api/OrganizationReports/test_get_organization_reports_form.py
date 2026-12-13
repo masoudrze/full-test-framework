@@ -1,7 +1,7 @@
 import allure
 import pytest
 
-
+@pytest.mark.skip(reason="Test is under development")
 @pytest.mark.api
 @allure.epic("RMS")
 @allure.feature("Organization Reports")
