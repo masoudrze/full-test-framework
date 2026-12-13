@@ -1,5 +1,5 @@
 import pytest
-from uuid import uuid4
+from core.data_generator import generate_title
 
 from core.config import settings
 
@@ -7,7 +7,7 @@ from core.config import settings
 @pytest.fixture
 def defined_data_source(authenticated_admin):
 
-    data_source_title = f"QA-DataSource-{uuid4().hex[:8]}"
+    data_source_title = generate_title("DataSource")
 
     response = authenticated_admin.post(
         "/RMS/v1/data_source",
@@ -37,7 +37,7 @@ def defined_data_source(authenticated_admin):
 @pytest.fixture
 def defined_data_source_by_client(ready_user_client):
 
-    data_source_title = f"QA-DataSource-{uuid4().hex[:8]}"
+    data_source_title = generate_title("DataSource")
 
     response = ready_user_client.post(
         "/RMS/v1/data_source",
