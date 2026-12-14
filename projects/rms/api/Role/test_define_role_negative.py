@@ -1,6 +1,6 @@
 import pytest
 import allure
-
+from projects.rms.assertions.api_assertions import assert_error_response
 
 @pytest.mark.api
 @pytest.mark.negative
@@ -42,10 +42,8 @@ def test_define_role_negative(ready_user_client, payload):
             json=payload,
         )
 
-    with allure.step("Validate HTTP status code"):
-        assert response.status_code == 400, response.text
-
-    with allure.step("Validate error response"):
-        body = response.json()
-        assert body["Success"] is False
-        assert body["EniacResultCode"] == 400
+    assert_error_response(
+        response=response,
+        expected_status_code=400,
+        expected_result_code=400,
+    )
