@@ -164,29 +164,9 @@ def user_without_permissions(authenticated_admin):
     )
 
     assert response.status_code == 201, response.text
+    assert response.json()["Success"] is True
 
-    client = create_api_client()
-
-    try:
-        authenticate(
-            client,
-            payload["user_name"],
-            payload["password"],
-        )
-
-        response = client.post(
-            "/RMS/v1/change_password",
-            json={
-                "old_password": payload["password"],
-                "new_password": "Aa123456",
-                "confirm_new_password": "Aa123456",
-            },
-        )
-
-        assert response.status_code == 200, response.text
-        assert response.json()["Success"] is True
-
-        yield client
-
-    finally:
-        client.close()
+    return {
+        "username": payload["user_name"],
+        "password": payload["password"],
+    }
