@@ -131,3 +131,62 @@ def ready_user_with_report_access(
     return authenticate(
         ready_user_client, defined_user["user_name"], defined_user["password"]
     )
+
+
+
+
+
+@pytest.fixture(scope="session")
+def user_without_permissions(authenticated_admin):
+
+    from core.data_generator import generate_title
+
+    role_response = authenticated_admin.post(
+        "/RMS/v1/roles",
+        json={"title": generate_title("NoPermission")},
+    )
+
+    assert role_response.status_code == 201, role_response.text
+
+    role_id = role_response.json()["Data"]["role_id"]
+
+    payload = {
+        "first_name": "QA",
+        "last_name": "NoPermission",
+        **generate_user_identity(),
+        "password": "Test@123456",
+        "role_ids": [role_id],
+    }
+
+    response = authenticated_admin.post(
+        "/RMS/v1/users",
+        json=payload,
+    )
+
+    assert response.status_code == 201, response.text
+
+    client = create_api_client()
+
+    try:
+        authenticate(
+            client,
+            payload["user_name"],
+            payload["password"],
+        )
+
+        response = client.post(
+            "/RMS/v1/change_password",
+            json={
+                "old_password": payload["password"],
+                "new_password": "Aa123456",
+                "confirm_new_password": "Aa123456",
+            },
+        )
+
+        assert response.status_code == 200, response.text
+        assert response.json()["Success"] is True
+
+        yield client
+
+    finally:
+        client.close()
