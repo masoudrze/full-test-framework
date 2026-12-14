@@ -17,7 +17,8 @@ from .fixtures.users import (
     ready_user_client,
     created_user_by_client,
     independent_user_client,
-    ready_user_with_report_access
+    ready_user_with_report_access,
+    user_without_permissions
 )
 
 from .fixtures.categories import (
