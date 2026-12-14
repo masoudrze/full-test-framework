@@ -164,4 +164,7 @@ def defined_report_by_client(
     assert body["Success"] is True
     assert body["EniacResultCode"] == 0
 
-    return body["Data"]
+    return {
+    **body["Data"],
+    "request_payload": payload,
+}
