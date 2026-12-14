@@ -9,7 +9,7 @@ from projects.rms.assertions.api_assertions import assert_error_response
 @allure.epic("RMS")
 @allure.feature("Authorization")
 @allure.story("Forbidden Access")
-@allure.title("Access without permission - {param_id}")
+@allure.title("Access without required permission - {param_id}")
 @allure.severity(allure.severity_level.CRITICAL)
 @pytest.mark.parametrize(
     "endpoint",
@@ -18,10 +18,10 @@ from projects.rms.assertions.api_assertions import assert_error_response
         pytest.param("/RMS/v1/users", id="users"),
     ],
 )
-def test_forbidden_access(user_without_permissions, endpoint):
+def test_forbidden_access(user_with_limited_permissions, endpoint):
 
     with allure.step("Send request without required permission"):
-        response = user_without_permissions.get(endpoint)
+        response = user_with_limited_permissions.get(endpoint)
 
     assert_error_response(
         response=response,
