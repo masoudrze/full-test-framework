@@ -1,27 +1,52 @@
 import time
 import allure
 import requests
+from typing import Any
+from requests import Response
 from core.allure_reporter import (
     attach_request,
     attach_response,
     attach_error,
 )
 
+from core.exceptions import (
+    APITimeoutError,
+    APIConnectionError,
+    APISSLError,
+    APIRequestError,
+)
+
 
 
 class APIClient:
-    def __init__(self, base_url: str, timeout: int = 30):
+    def __init__(
+        self,
+        base_url: str,
+        timeout: int | float = 30,
+        headers: dict[str, str] | None = None,
+    ):
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.session = requests.Session()
 
-    # def request(self, method: str, endpoint: str, **kwargs):
-    #     url = f"{self.base_url}/{endpoint.lstrip('/')}"
-    #     kwargs.setdefault("timeout", self.timeout)
+        if headers:
+            self.set_headers(headers)
 
-    #     return self.session.request(method, url, **kwargs)
-    def request(self, method: str, endpoint: str, **kwargs):
-        url = f"{self.base_url}/{endpoint.lstrip('/')}"
+
+    def _build_url(self, endpoint: str) -> str:
+        return f"{self.base_url}/{endpoint.lstrip('/')}"
+
+
+    def request(
+        self,
+        method: str,
+        endpoint: str,
+        **kwargs: Any,
+    ) -> Response:
+
+        method = method.upper()
+        url = self._build_url(endpoint)
+
         kwargs.setdefault("timeout", self.timeout)
 
         headers = {
@@ -54,9 +79,33 @@ class APIClient:
 
                 return response
 
+            except requests.exceptions.Timeout as error:
+                attach_error(error)
+
+                raise APITimeoutError(
+                    f"{method} {endpoint.split('?')[0]} timed out."
+                ) from error
+
+            except requests.exceptions.SSLError as error:
+                attach_error(error)
+
+                raise APISSLError(
+                    f"{method} {endpoint.split('?')[0]} SSL error."
+                ) from error
+
+            except requests.exceptions.ConnectionError as error:
+                attach_error(error)
+
+                raise APIConnectionError(
+                    f"{method} {endpoint.split('?')[0]} connection failed."
+                ) from error
+
             except requests.exceptions.RequestException as error:
                 attach_error(error)
-                raise
+
+                raise APIRequestError(
+                    f"{method} {endpoint.split('?')[0]} request failed."
+                ) from error
 
     def get(self, endpoint: str, **kwargs):
         return self.request("GET", endpoint, **kwargs)
@@ -73,8 +122,26 @@ class APIClient:
     def delete(self, endpoint: str, **kwargs):
         return self.request("DELETE", endpoint, **kwargs)
 
-    def set_headers(self, headers: dict):
+    def set_headers(self, headers: dict[str, str]) -> None:
         self.session.headers.update(headers)
+
+
+    def remove_header(self, key: str) -> None:
+        self.session.headers.pop(key, None)
+
+
+    def clear_headers(self) -> None:
+        self.session.headers.clear()
+
+
+    def set_token(self, token: str, scheme: str = "Bearer") -> None:
+        self.set_headers({
+            "Authorization": f"{scheme} {token}"
+        })
+
+
+    def clear_token(self) -> None:
+        self.remove_header("Authorization")
 
     def close(self):
         self.session.close()

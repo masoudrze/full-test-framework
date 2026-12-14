@@ -3,19 +3,16 @@ from core.api_client import APIClient
 from core.config import settings
 
 
-def create_api_client():
-    client = APIClient(
+def create_api_client() -> APIClient:
+    return APIClient(
         base_url=settings.api_base_url,
         timeout=settings.request_timeout,
+        headers={
+            "Accept": "application/json; version=v1",
+            "Content-Type": "application/json",
+            "accept-language": "fa",
+        },
     )
-
-    client.set_headers({
-        "Accept": "application/json; version=v1",
-        "Content-Type": "application/json",
-        "accept-language": "fa",
-    })
-
-    return client
 
 
 @pytest.fixture
@@ -55,9 +52,7 @@ def authenticate(client, username, password):
 
     assert access_token
 
-    client.set_headers({
-        "Authorization": f"Bearer {access_token}"
-    })
+    client.set_token(access_token)
 
     return client
 
