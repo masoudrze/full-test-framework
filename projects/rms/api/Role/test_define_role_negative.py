@@ -47,6 +47,5 @@ def test_define_role_negative(ready_user_client, payload):
 
     with allure.step("Validate error response"):
         body = response.json()
-        print(body)
         assert body["Success"] is False
         assert body["EniacResultCode"] == 400
