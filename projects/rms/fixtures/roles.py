@@ -27,7 +27,7 @@ def defined_role(authenticated_admin):
 def role_with_permissions(authenticated_admin, defined_role):
 
     role_id = defined_role["role_id"]
-    permission_ids = [5,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46]
+    permission_ids = [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46]
 
     response = authenticated_admin.patch(
         f"/RMS/v1/roles/{role_id}/access",
@@ -68,7 +68,7 @@ def defined_role_by_client(ready_user_client):
 def role_with_permissions_by_client(ready_user_client, defined_role_by_client):
 
     role_id = defined_role_by_client["role_id"]
-    permission_ids = [5,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46]
+    permission_ids = [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46]
 
     response = ready_user_client.patch(
         f"/RMS/v1/roles/{role_id}/access",

@@ -30,7 +30,7 @@ def test_change_user_permissions(
 
         payload = {
             "role_ids": original_data["role_ids"],
-            "permission_ids": [4, 5, 6, 7, 8],
+            "permission_ids": [5, 6, 7, 8],
             "report_category_ids": [2],
             "report_ids": [1]
         }

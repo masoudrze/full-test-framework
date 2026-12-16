@@ -88,7 +88,7 @@ def test_get_user_permissions(
 
 #######
 
-        expected_permissions = set(range(4, 47))
+        expected_permissions = set(range(5, 47))
 
         # Temporary admin permission
         if set(role_ids) == {1}:

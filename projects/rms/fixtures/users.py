@@ -190,7 +190,7 @@ def user_with_limited_permissions(authenticated_admin):
 
     permission_response = authenticated_admin.patch(
         f"/RMS/v1/roles/{role_id}/access",
-        json={"permission_ids": [4]},
+        json={"permission_ids": [5]},
     )
 
     assert permission_response.status_code == 200, permission_response.text

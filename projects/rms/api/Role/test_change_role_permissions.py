@@ -28,7 +28,7 @@ def test_change_role_permissions(
     with allure.step("Validate response data"):
         original_permission_ids = response.json()["Data"]["permission_ids"]
 
-        permission_ids = [4, 5, 6, 7]
+        permission_ids = [5, 6, 7]
 
         assert set(original_permission_ids) != set(permission_ids)
 

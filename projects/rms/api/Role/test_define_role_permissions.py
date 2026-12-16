@@ -12,7 +12,7 @@ def test_define_role_permissions(ready_user_client, defined_role):
 
     with allure.step("Prepare test data"):
         role_id = defined_role["role_id"]
-        permission_ids = [4, 5, 6]
+        permission_ids = [5, 6]
 
     with allure.step("Send PATCH request"):
         response = ready_user_client.patch(
