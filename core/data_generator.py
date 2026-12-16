@@ -1,3 +1,5 @@
+import secrets
+import string
 import random
 from uuid import uuid4
 
@@ -40,3 +42,17 @@ def generate_user_identity() -> dict[str, str]:
         "mobile": generate_mobile(),
         "user_name": generate_username(),
     }
+
+
+def generate_string(length: int) -> str:
+    return "".join(
+        secrets.choice(string.ascii_letters)
+        for _ in range(length)
+    )
+
+
+def generate_password(length: int) -> str:
+    if length < 4:
+        raise ValueError("Password length must be at least 4")
+
+    return "Aa1@" + generate_string(length - 4)
