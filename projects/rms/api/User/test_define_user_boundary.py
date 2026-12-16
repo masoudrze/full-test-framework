@@ -98,3 +98,98 @@ def test_define_user_boundary_negative(
         expected_status_code=400,
         expected_result_code=400,
     )
+
+
+
+
+
+
+@pytest.mark.api
+@allure.epic("RMS")
+@allure.feature("User")
+@allure.story("Define User Boundary Testing")
+@allure.title("Valid user boundary - {param_id}")
+@allure.severity(allure.severity_level.NORMAL)
+@pytest.mark.parametrize(
+    "field, value_factory",
+    [
+        pytest.param(
+            "first_name",
+            lambda: generate_string(100),
+            id="first-name-max",
+        ),
+        pytest.param(
+            "last_name",
+            lambda: generate_string(100),
+            id="last-name-max",
+        ),
+        pytest.param(
+            "user_name",
+            lambda: generate_string(1),
+            id="username-min",
+        ),
+        pytest.param(
+            "user_name",
+            lambda: generate_string(50),
+            id="username-max",
+        ),
+        pytest.param(
+            "password",
+            lambda: generate_password(8),
+            id="password-min",
+        ),
+        pytest.param(
+            "password",
+            lambda: generate_password(50),
+            id="password-max",
+        ),
+        pytest.param(
+            "mobile",
+            generate_mobile,
+            id="mobile-exact-length",
+        ),
+        pytest.param(
+            "national_code",
+            generate_national_code,
+            id="national-code-max",
+        ),
+        pytest.param(
+            "national_code",
+            lambda: None,
+            id="national-code-null",
+        ),
+    ],
+)
+def test_define_user_boundary_positive(
+    ready_user_client,
+    field,
+    value_factory,
+):
+
+    with allure.step("Prepare valid user data"):
+        payload = {
+            "first_name": "QA",
+            "last_name": "Test",
+            **generate_user_identity(),
+            "password": "Test@123456",
+            "role_ids": [1],
+        }
+
+    with allure.step(f"Set valid boundary value for {field}"):
+        payload[field] = value_factory()
+
+    with allure.step("Send POST request"):
+        response = ready_user_client.post(
+            "/RMS/v1/users",
+            json=payload,
+        )
+
+    with allure.step("Validate successful response"):
+        assert response.status_code == 201, response.text
+
+        body = response.json()
+
+        assert body["Success"] is True
+        assert body["EniacResultCode"] == 0
+        assert body["Data"]["user_id"] > 0
+        assert "password" not in body["Data"]
