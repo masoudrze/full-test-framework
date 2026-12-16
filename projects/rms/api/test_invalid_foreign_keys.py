@@ -41,7 +41,7 @@ def test_define_user_invalid_role(ready_user_client):
         expected_result_code=400,
     )
 
-@pytest.mark.skip(reason="Waiting for SN-19599 Jira bag task")
+
 @allure.epic("RMS")
 @allure.feature("Report Category")
 @allure.story("Invalid Foreign Keys")
