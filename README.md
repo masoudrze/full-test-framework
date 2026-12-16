@@ -216,3 +216,66 @@ the runner returns exit code 1.
 - Direct pytest execution does not automatically generate an HTML report.
 - Unit test results should be stored separately from API test results.
 - CI/CD environments require persistent storage for report history.
+
+
+
+## Negative API Testing
+
+The RMS API automation framework includes negative test
+scenarios to validate error handling, input validation,
+authentication, authorization, and data integrity.
+
+### Test Coverage
+
+- Invalid input validation
+- Authentication and authorization
+- Missing required fields
+- Null value validation
+- Invalid data types
+- Invalid data formats
+- Duplicate records
+- Boundary value analysis
+- Non-existent resources
+- Invalid foreign keys
+
+### Centralized Error Assertions
+
+Negative tests use a shared assertion function located in:
+
+`projects/rms/assertions/api_assertions.py`
+
+The following response properties are validated:
+
+- HTTP status code
+- Success flag
+- EniacResultCode
+
+### Run Negative Tests
+
+```powershell
+python scripts/run_tests.py projects/rms/api -m negative -rs
+```
+
+### Run Full API Regression
+
+```powershell
+python scripts/run_tests.py projects/rms/api -rs
+```
+
+### Run Tests Excluding Negative Tests
+
+```powershell
+python scripts/run_tests.py projects/rms/api -m "not negative"
+```
+
+### View Allure Report
+
+```powershell
+allure open allure-report
+```
+
+### Known Issues
+
+| Jira ID | Description | Status |
+|---------|-------------|--------|
+| SN-19599 | Report category creation accepts a non-existent parent ID | Temporarily skipped |
