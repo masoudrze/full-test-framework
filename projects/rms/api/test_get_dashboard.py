@@ -1,14 +1,10 @@
 import pytest
 import allure
-from pathlib import Path
 from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
-SCHEMA_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "schemas"
-    / "dashboard.json"
-)
+SCHEMA_PATH = SCHEMAS_DIR / "dashboard" / "get_dashboard.json"
 
 
 @pytest.mark.api
