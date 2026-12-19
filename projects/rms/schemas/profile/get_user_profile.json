@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "national_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "user_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "first_name",
+        "j_create_date",
+        "last_name",
+        "mobile",
+        "national_code",
+        "user_name"
+      ]
+    }
+  }
+}

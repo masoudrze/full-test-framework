@@ -1,0 +1,19 @@
+{
+    "method": "POST",
+    "url": "https://rms-rest.stage.eniac-tech.com/RMS/v1/change_password",
+    "headers": {
+        "User-Agent": "python-requests/2.34.2",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "application/json; version=v1",
+        "Connection": "keep-alive",
+        "Content-Type": "application/json",
+        "accept-language": "fa",
+        "Authorization": "***"
+    },
+    "query_params": {},
+    "body": {
+        "old_password": "***",
+        "new_password": "***",
+        "confirm_new_password": "Aa123456"
+    }
+}

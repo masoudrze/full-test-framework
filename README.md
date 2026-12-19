@@ -146,6 +146,25 @@ python scripts/run_tests.py projects/rms/api/Authentication/test_login.py
 allure open allure-report
 ```
 
+### Clearing Previous Allure Results
+
+From the project root in PowerShell, remove previous test results while
+preserving the generated report and its history:
+
+```powershell
+if (Test-Path -LiteralPath 'allure-results') {
+    Remove-Item -LiteralPath 'allure-results' -Recurse -Force
+}
+```
+
+To reset the generated report and its history as well, run:
+
+```powershell
+if (Test-Path -LiteralPath 'allure-report') {
+    Remove-Item -LiteralPath 'allure-report' -Recurse -Force
+}
+```
+
 ### Report Generation Workflow
 
 1. Execute tests using pytest.
@@ -219,6 +238,29 @@ the runner returns exit code 1.
 
 
 
+## API Response Schema Validation
+
+RMS response schemas are stored as JSON files under `projects/rms/schemas/`,
+grouped by API module. Shared response contracts belong in `common/`. Use
+JSON Schema Draft 2020-12 and derive field types, required fields, and
+nullability from the verified API contract. Keep status and business assertions
+in addition to schema validation. Do not validate responses without a JSON body.
+
+Import `SCHEMAS_DIR` from `projects.rms.schemas` and call
+`core.assertions.assert_json_schema` in a descriptive Allure step. Validation
+errors can contain response values; for responses that might include sensitive
+data, catch `jsonschema.exceptions.ValidationError` and raise a generic
+assertion with `from None`, without attaching or logging the raw response.
+The RMS `assert_error_response` helper also validates the shared error envelope
+against `common/error_response.json` after checking the expected status and
+application result code.
+
+Run the backend-independent validator tests with:
+
+```powershell
+python -m pytest tests/unit/test_json_schema_assertions.py
+```
+
 ## Negative API Testing
 
 The RMS API automation framework includes negative test
@@ -273,14 +315,6 @@ python scripts/run_tests.py projects/rms/api -m "not negative"
 ```powershell
 allure open allure-report
 ```
-
-### Known Issues
-
-| Jira ID | Description | Status |
-|---------|-------------|--------|
-| SN-19599 | Report category creation accepts a non-existent parent ID | Temporarily skipped |
-
-
 
 ## Centralized API Client
 

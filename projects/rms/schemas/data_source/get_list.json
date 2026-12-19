@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "required": [
+        "count",
+        "results"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "previous": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DataSourceList"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "DataSourceList": {
+      "type": "object",
+      "properties": {
+        "data_source_id": {
+          "type": "integer"
+        },
+        "data_source_title": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        },
+        "user_name": {
+          "type": "string"
+        },
+        "service_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data_source_id",
+        "data_source_title",
+        "ip",
+        "is_active",
+        "j_create_date",
+        "port",
+        "service_name",
+        "user_name"
+      ]
+    }
+  }
+}

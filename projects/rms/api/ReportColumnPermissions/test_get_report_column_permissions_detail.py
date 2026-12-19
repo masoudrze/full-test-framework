@@ -1,5 +1,9 @@
 import allure
 import pytest
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -22,6 +26,12 @@ def test_get_report_column_permissions_detail(
         body = response.json()
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0
+
+    with allure.step("Validate report column permission response JSON schema"):
+        try:
+            assert_json_schema(body, SCHEMAS_DIR / "report_column_permissions" / "get_detail.json")
+        except ValidationError:
+            raise AssertionError("Report column permission response does not match its JSON schema") from None
 
     with allure.step("Validate report column permission detail"):
         data = body["Data"]

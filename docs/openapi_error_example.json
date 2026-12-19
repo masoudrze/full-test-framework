@@ -1,0 +1,78 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "RMS error response documentation example",
+    "version": "1.0.0-example",
+    "description": "Illustrative example only. The backend team must confirm the status codes, response fields, types, required fields, nullability, and error codes against actual API behavior before adding them to the production OpenAPI document."
+  },
+  "paths": {
+    "/RMS/v1/roles/{id}": {
+      "get": {
+        "summary": "Retrieve a role (illustrative error responses)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "integer"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; define its actual schema in the production document."
+          },
+          "401": {"$ref": "#/components/responses/Unauthorized"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Illustrative common error envelope; confirm each field with the backend team.",
+        "required": ["Message", "EniacResultCode", "Success", "Data"],
+        "properties": {
+          "Message": {"type": "string", "description": "Human-readable error message."},
+          "EniacResultCode": {"type": "integer", "description": "Application error code; not necessarily the HTTP status."},
+          "Success": {"type": "boolean", "enum": [false]},
+          "Data": {
+            "type": "object",
+            "description": "Illustrative error details; confirm the actual structure and nullability."
+          }
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Authentication is required or invalid.",
+        "content": {
+          "application/json; version=v1": {
+            "schema": {"$ref": "#/components/schemas/ErrorResponse"},
+            "example": {"Message": "Authentication required", "EniacResultCode": 401, "Success": false, "Data": {}}
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The authenticated user lacks permission.",
+        "content": {
+          "application/json; version=v1": {
+            "schema": {"$ref": "#/components/schemas/ErrorResponse"},
+            "example": {"Message": "Permission denied", "EniacResultCode": 403, "Success": false, "Data": {}}
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The requested resource was not found.",
+        "content": {
+          "application/json; version=v1": {
+            "schema": {"$ref": "#/components/schemas/ErrorResponse"},
+            "example": {"Message": "Resource not found", "EniacResultCode": 404, "Success": false, "Data": {}}
+          }
+        }
+      }
+    }
+  }
+}

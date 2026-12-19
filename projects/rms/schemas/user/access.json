@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer"
+        },
+        "role_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UserAccessPermission"
+          }
+        },
+        "permission_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "report_categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UserAccessReportCategory"
+          }
+        },
+        "report_category_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "report_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "permission_ids",
+        "permissions",
+        "report_categories",
+        "report_category_ids",
+        "report_ids",
+        "role_ids",
+        "user_id"
+      ]
+    }
+  },
+  "$defs": {
+    "UserAccessPermission": {
+      "type": "object",
+      "properties": {
+        "permission_id": {
+          "type": "integer"
+        },
+        "permission_english_title": {
+          "type": "string"
+        },
+        "permission_persian_title": {
+          "type": "string"
+        },
+        "menu_english_title": {
+          "type": "string"
+        },
+        "menu_persian_title": {
+          "type": "string"
+        },
+        "menu_code": {
+          "type": "string"
+        },
+        "parent_menu_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "menu_code",
+        "menu_english_title",
+        "menu_persian_title",
+        "parent_menu_code",
+        "permission_english_title",
+        "permission_id",
+        "permission_persian_title"
+      ]
+    },
+    "UserAccessReportCategory": {
+      "type": "object",
+      "properties": {
+        "report_category_id": {
+          "type": "integer"
+        },
+        "report_category_title": {
+          "type": "string"
+        },
+        "parent_category_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UserAccessReport"
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": [
+        "children",
+        "parent_category_id",
+        "report_category_id",
+        "report_category_title",
+        "reports"
+      ]
+    },
+    "UserAccessReport": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "integer"
+        },
+        "report_title": {
+          "type": "string"
+        },
+        "report_category_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "report_category_id",
+        "report_id",
+        "report_title"
+      ]
+    }
+  }
+}

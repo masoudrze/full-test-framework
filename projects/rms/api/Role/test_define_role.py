@@ -1,6 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+from core.assertions import assert_json_schema
 from core.data_generator import generate_title
+from projects.rms.schemas import SCHEMAS_DIR
 
 @pytest.mark.api
 @allure.epic("RMS")
@@ -22,6 +25,11 @@ def test_define_role(ready_user_client):
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 201, response.text
 
+    with allure.step("Validate created role response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "role" / "create.json")
+        except ValidationError:
+            raise AssertionError("Created role response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()

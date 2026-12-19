@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "report_category_id": {
+          "type": "integer"
+        },
+        "report_category_title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "parent_category_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "maximum": 99999999999,
+          "minimum": -99999999999,
+          "format": "int64"
+        }
+      },
+      "required": [
+        "report_category_id",
+        "report_category_title"
+      ]
+    }
+  }
+}

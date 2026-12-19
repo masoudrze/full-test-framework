@@ -3,6 +3,11 @@ import allure
 
 from core.config import settings
 from core.data_generator import generate_string, generate_title
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.boundary_test_data import unused_single_character_title
+from projects.rms.schemas import SCHEMAS_DIR
 from projects.rms.assertions.api_assertions import assert_error_response
 
 
@@ -129,7 +134,10 @@ def test_define_data_source_boundary(
         }
 
     with allure.step(f"Set boundary value for {field}"):
-        payload[field] = value_factory()
+        value = value_factory()
+        if field == "data_source_title" and expected_status == 201 and len(value) == 1:
+            value = unused_single_character_title(ready_user_client, "/RMS/v1/data_source", field)
+        payload[field] = value
 
     with allure.step("Send POST request"):
         response = ready_user_client.post(
@@ -149,6 +157,12 @@ def test_define_data_source_boundary(
             assert response.status_code == 201, response.text
 
             body = response.json()
+
+            with allure.step("Validate created response JSON schema"):
+                try:
+                    assert_json_schema(body, SCHEMAS_DIR / "data_source" / "create.json")
+                except ValidationError:
+                    raise AssertionError("Created response does not match its JSON schema") from None
 
             assert body["Success"] is True
             assert body["EniacResultCode"] == 0

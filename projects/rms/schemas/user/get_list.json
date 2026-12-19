@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "required": [
+        "count",
+        "results"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "previous": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UserList"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "UserList": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "national_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "user_name": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "created_date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "created_date",
+        "first_name",
+        "is_active",
+        "j_create_date",
+        "last_name",
+        "mobile",
+        "national_code",
+        "roles",
+        "user_id",
+        "user_name"
+      ]
+    }
+  }
+}

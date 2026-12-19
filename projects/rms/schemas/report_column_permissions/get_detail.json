@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "report_column_permission_id": {
+          "type": "integer"
+        },
+        "report_id": {
+          "type": "integer"
+        },
+        "report_title": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "user_full_name": {
+          "type": "string"
+        },
+        "user_name": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "j_modified_date": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "created_by": {
+          "type": "integer"
+        },
+        "created_by_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modified_by": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "modified_by_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modified_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "created_user_ip": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns",
+        "created_by",
+        "created_by_name",
+        "created_date",
+        "created_user_ip",
+        "j_create_date",
+        "j_modified_date",
+        "modified_by",
+        "modified_by_name",
+        "modified_date",
+        "query",
+        "report_column_permission_id",
+        "report_id",
+        "report_title",
+        "user_full_name",
+        "user_id",
+        "user_name"
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "required": [
+        "count",
+        "results"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "previous": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RoleList"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "RoleList": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "j_create_date": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "is_active",
+        "j_create_date",
+        "role_id",
+        "title"
+      ]
+    }
+  }
+}

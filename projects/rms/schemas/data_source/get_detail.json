@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "data_source_id": {
+          "type": "integer"
+        },
+        "data_source_title": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        },
+        "user_name": {
+          "type": "string"
+        },
+        "service_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "created_by": {
+          "type": "integer"
+        },
+        "created_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "modified_by": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "modified_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "j_modified_date": {
+          "type": "string"
+        },
+        "created_user_ip": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_by",
+        "created_date",
+        "created_user_ip",
+        "data_source_id",
+        "data_source_title",
+        "ip",
+        "is_active",
+        "j_create_date",
+        "j_modified_date",
+        "modified_by",
+        "modified_date",
+        "port",
+        "service_name",
+        "user_name"
+      ]
+    }
+  }
+}

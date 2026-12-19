@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "integer"
+        },
+        "report_title": {
+          "type": "string"
+        },
+        "report_category": {
+          "type": "integer"
+        },
+        "report_category_title": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "created_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "parameter": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": true
+            }
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_source": {
+          "type": "integer"
+        },
+        "data_source_details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ReportDataSource"
+            }
+          ]
+        },
+        "created_by": {
+          "type": "integer"
+        },
+        "modified_by": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "modified_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "j_modified_date": {
+          "type": "string"
+        },
+        "created_user_ip": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_by",
+        "created_date",
+        "created_user_ip",
+        "data_source",
+        "data_source_details",
+        "description",
+        "is_active",
+        "j_create_date",
+        "j_modified_date",
+        "modified_by",
+        "modified_date",
+        "parameter",
+        "query",
+        "report_category",
+        "report_category_title",
+        "report_id",
+        "report_title"
+      ]
+    }
+  },
+  "$defs": {
+    "ReportDataSource": {
+      "type": "object",
+      "properties": {
+        "data_source_id": {
+          "type": "integer"
+        },
+        "data_source_title": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "data_source_id",
+        "data_source_title",
+        "ip",
+        "port"
+      ]
+    }
+  }
+}

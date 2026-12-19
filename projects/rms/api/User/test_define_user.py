@@ -1,6 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+from core.assertions import assert_json_schema
 from core.data_generator import generate_user_identity
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 
@@ -30,5 +33,8 @@ def test_define_user(ready_user_client):
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 201, response.text
 
-    with allure.step("Validate response data"):
-        print(response.json())
+    with allure.step("Validate created user response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "user" / "create.json")
+        except ValidationError:
+            raise AssertionError("Created user response does not match its JSON schema") from None

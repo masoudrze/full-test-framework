@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "data_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReportDataSource"
+          }
+        },
+        "report_categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReportCategoryOption"
+          }
+        }
+      },
+      "required": [
+        "data_sources",
+        "report_categories"
+      ]
+    }
+  },
+  "$defs": {
+    "ReportDataSource": {
+      "type": "object",
+      "properties": {
+        "data_source_id": {
+          "type": "integer"
+        },
+        "data_source_title": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "data_source_id",
+        "data_source_title",
+        "ip",
+        "port"
+      ]
+    },
+    "ReportCategoryOption": {
+      "type": "object",
+      "properties": {
+        "report_category_id": {
+          "type": "integer"
+        },
+        "report_category_title": {
+          "type": "string"
+        },
+        "parent_category_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "parent_category_id",
+        "report_category_id",
+        "report_category_title"
+      ]
+    }
+  }
+}

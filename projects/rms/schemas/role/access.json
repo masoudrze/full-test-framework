@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "type": "integer"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UserAccessPermission"
+          }
+        },
+        "permission_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "permission_ids",
+        "permissions",
+        "role_id"
+      ]
+    }
+  },
+  "$defs": {
+    "UserAccessPermission": {
+      "type": "object",
+      "properties": {
+        "permission_id": {
+          "type": "integer"
+        },
+        "permission_english_title": {
+          "type": "string"
+        },
+        "permission_persian_title": {
+          "type": "string"
+        },
+        "menu_english_title": {
+          "type": "string"
+        },
+        "menu_persian_title": {
+          "type": "string"
+        },
+        "menu_code": {
+          "type": "string"
+        },
+        "parent_menu_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "menu_code",
+        "menu_english_title",
+        "menu_persian_title",
+        "parent_menu_code",
+        "permission_english_title",
+        "permission_id",
+        "permission_persian_title"
+      ]
+    }
+  }
+}

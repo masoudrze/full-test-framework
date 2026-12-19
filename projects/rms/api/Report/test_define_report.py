@@ -1,4 +1,7 @@
 import allure
+from jsonschema.exceptions import ValidationError
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 from core.data_generator import generate_title
 
 import pytest
@@ -10,7 +13,9 @@ import pytest
 @allure.story('Define Report')
 @allure.title('Define report successfully')
 @allure.severity(allure.severity_level.NORMAL)
-def test_define_report(ready_user_client):
+def test_define_report(
+    ready_user_client, defined_data_source_by_client, defined_report_category_by_client
+):
 
     report_title = generate_title("Report")
 
@@ -70,8 +75,8 @@ def test_define_report(ready_user_client):
             },
         ],
         "description": "دریافت افراد",
-        "data_source": 1,
-        "report_category": 2,
+        "data_source": defined_data_source_by_client["data_source_id"],
+        "report_category": defined_report_category_by_client["report_category_id"],
     }
 
     response = ready_user_client.post(
@@ -80,6 +85,12 @@ def test_define_report(ready_user_client):
     )
 
     assert response.status_code == 201, response.text
+
+    with allure.step("Validate created report response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "report" / "create.json")
+        except ValidationError:
+            raise AssertionError("Created report response does not match its JSON schema") from None
 
     body = response.json()
 

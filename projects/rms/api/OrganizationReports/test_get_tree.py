@@ -1,5 +1,9 @@
 import allure
 import pytest
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -14,6 +18,12 @@ def test_get_tree(ready_user_client):
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
+
+    with allure.step("Validate organization report tree response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "organization_reports" / "get_tree.json")
+        except ValidationError:
+            raise AssertionError("Organization report tree response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()

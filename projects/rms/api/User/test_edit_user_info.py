@@ -1,6 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+from core.assertions import assert_json_schema
 from core.data_generator import generate_national_code, generate_mobile
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -34,6 +37,12 @@ def test_edit_user_info(
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
+
+    with allure.step("Validate updated user response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "user" / "update.json")
+        except ValidationError:
+            raise AssertionError("Updated user response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()

@@ -1,5 +1,9 @@
 import allure
 import pytest
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -25,6 +29,12 @@ def test_execute_report(ready_user_with_report_access, defined_report_by_client)
         body = response.json()
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0
+
+    with allure.step("Validate report execution response JSON schema"):
+        try:
+            assert_json_schema(body, SCHEMAS_DIR / "organization_reports" / "execute.json")
+        except ValidationError:
+            raise AssertionError("Report execution response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         data = body["Data"]

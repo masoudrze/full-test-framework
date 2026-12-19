@@ -1,5 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -21,6 +25,12 @@ def test_deactive_report_category(ready_user_client,defined_report_category):
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
+
+    with allure.step("Validate report category activation response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "common" / "change_activation.json")
+        except ValidationError:
+            raise AssertionError("Report category activation response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()
@@ -57,6 +67,12 @@ def test_active_report_category(ready_user_client,defined_report_category):
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
+
+    with allure.step("Validate report category activation response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "common" / "change_activation.json")
+        except ValidationError:
+            raise AssertionError("Report category activation response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()

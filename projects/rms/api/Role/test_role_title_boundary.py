@@ -3,6 +3,11 @@ import allure
 import secrets
 import string
 
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.boundary_test_data import unused_single_character_title
+from projects.rms.schemas import SCHEMAS_DIR
 from projects.rms.assertions.api_assertions import assert_error_response
 
 
@@ -34,6 +39,8 @@ def test_role_title_boundary(
             secrets.choice(string.ascii_letters)
             for _ in range(length)
         )
+        if length == 1 and expected_status == 201:
+            title = unused_single_character_title(ready_user_client, "/RMS/v1/roles", "title")
 
         assert len(title) == length
 
@@ -55,6 +62,12 @@ def test_role_title_boundary(
             assert response.status_code == 201, response.text
 
             body = response.json()
+
+            with allure.step("Validate created response JSON schema"):
+                try:
+                    assert_json_schema(body, SCHEMAS_DIR / "role" / "create.json")
+                except ValidationError:
+                    raise AssertionError("Created response does not match its JSON schema") from None
 
             assert body["Success"] is True
             assert body["EniacResultCode"] == 0

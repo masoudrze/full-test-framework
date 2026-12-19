@@ -1,4 +1,7 @@
 ﻿import allure
+from jsonschema.exceptions import ValidationError
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 from core.data_generator import generate_title
 
 import pytest
@@ -27,6 +30,12 @@ def test_edit_report(ready_user_client, defined_report_by_client):
     )
 
     assert response.status_code == 200, response.text
+
+    with allure.step("Validate updated report response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "report" / "update.json")
+        except ValidationError:
+            raise AssertionError("Updated report response does not match its JSON schema") from None
     body = response.json()
     assert body["Success"] is True
     assert body["EniacResultCode"] == 0

@@ -1,8 +1,11 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+from core.assertions import assert_json_schema
 from core.config import settings
 
 from projects.rms.assertions.api_assertions import assert_error_response
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 
@@ -27,6 +30,12 @@ def test_login_without_permissions(
 
         assert response.status_code == 200, response.text
         assert response.json()["Success"] is True
+
+    with allure.step("Validate login response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "authentication" / "login.json")
+        except ValidationError:
+            raise AssertionError("Login response does not match its JSON schema") from None
 
     with allure.step("Verify OTP without active permissions"):
 

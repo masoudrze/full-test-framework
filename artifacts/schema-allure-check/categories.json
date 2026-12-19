@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Authentication Errors",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?is).*(?:\\b401\\b|unauthenticated|authentication failed|invalid credentials|invalid token).*"
+  },
+  {
+    "name": "Authorization Errors",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?is).*(?:\\b403\\b|forbidden|permission denied|not authorized|access denied).*"
+  },
+  {
+    "name": "Server Errors",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?is).*(?:\\b50[0-9]\\b|internal server error|bad gateway|service unavailable|gateway timeout).*"
+  },
+  {
+    "name": "Validation Errors",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?is).*(?:\\b400\\b|\\b422\\b|validation error|validationerror|bad request|unprocessable entity).*"
+  },
+  {
+    "name": "Connection and Timeout Errors",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?is).*(?:connectionerror|connection error|connection refused|proxyerror|timeout|timed out|name resolution|dns).*"
+  },
+  {
+    "name": "Assertion Failures",
+    "matchedStatuses": ["failed"],
+    "messageRegex": "(?is).*(?:assertionerror|assert ).*"
+  },
+  {
+    "name": "Unexpected Errors",
+    "matchedStatuses": ["failed", "broken"]
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "national_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "user_name": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "created_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "integer",
+          "maximum": 99999999999,
+          "minimum": -99999999999,
+          "format": "int64"
+        },
+        "modified_by": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "maximum": 99999999999,
+          "minimum": -99999999999,
+          "format": "int64"
+        },
+        "j_modified_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_user_ip": {
+          "type": "string",
+          "maxLength": 45
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "report_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "created_by",
+        "created_date",
+        "created_user_ip",
+        "first_name",
+        "is_active",
+        "j_create_date",
+        "j_modified_date",
+        "last_name",
+        "mobile",
+        "national_code",
+        "permissions",
+        "report_categories",
+        "reports",
+        "roles",
+        "user_id",
+        "user_name"
+      ]
+    }
+  }
+}

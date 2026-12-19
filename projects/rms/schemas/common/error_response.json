@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["Message", "EniacResultCode", "Success", "Data"],
+  "properties": {
+    "Message": {"type": "string"},
+    "EniacResultCode": {"type": "integer"},
+    "Success": {"type": "boolean", "const": false},
+    "Data": {"type": "object", "additionalProperties": true}
+  }
+}

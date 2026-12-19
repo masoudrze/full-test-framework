@@ -1,5 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -26,6 +30,12 @@ def test_get_user_permissions(
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
 
+    with allure.step("Validate user access response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "user" / "access.json")
+        except ValidationError:
+            raise AssertionError("User access response does not match its JSON schema") from None
+
     with allure.step("Validate response data"):
         body = response.json()
 
@@ -33,9 +43,6 @@ def test_get_user_permissions(
         assert body["EniacResultCode"] == 0
 
         data = body["Data"]
-
-        # print(json.dumps(data, indent=4, ensure_ascii=False))
-        # print("Available keys:", list(data.keys()))
 
         assert isinstance(data["user_id"], int)
         assert data["user_id"] == user_id

@@ -2,6 +2,11 @@ import pytest
 import allure
 
 from core.data_generator import generate_string, generate_title
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.boundary_test_data import unused_single_character_title
+from projects.rms.schemas import SCHEMAS_DIR
 from projects.rms.assertions.api_assertions import assert_error_response
 
 
@@ -88,7 +93,10 @@ def test_define_report_category_boundary(
         }
 
     with allure.step(f"Set boundary value for {field}"):
-        payload[field] = value_factory()
+        value = value_factory()
+        if field == "report_category_title" and expected_status == 201 and len(value) == 1:
+            value = unused_single_character_title(ready_user_client, "/RMS/v1/report_categories", field)
+        payload[field] = value
 
     with allure.step("Send POST request"):
         response = ready_user_client.post(
@@ -108,6 +116,12 @@ def test_define_report_category_boundary(
             assert response.status_code == 201, response.text
 
             body = response.json()
+
+            with allure.step("Validate created response JSON schema"):
+                try:
+                    assert_json_schema(body, SCHEMAS_DIR / "report_category" / "create.json")
+                except ValidationError:
+                    raise AssertionError("Created response does not match its JSON schema") from None
 
             assert body["Success"] is True
             assert body["EniacResultCode"] == 0

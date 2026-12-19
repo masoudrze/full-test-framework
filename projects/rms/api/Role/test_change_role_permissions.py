@@ -1,5 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -44,6 +48,12 @@ def test_change_role_permissions(
             assert response.status_code == 200, response.text
 
             body = response.json()
+
+            with allure.step("Validate updated role access response JSON schema"):
+                try:
+                    assert_json_schema(body, SCHEMAS_DIR / "role" / "access.json")
+                except ValidationError:
+                    raise AssertionError("Role access response does not match its JSON schema") from None
 
             assert body["Success"] is True
             assert body["EniacResultCode"] == 0

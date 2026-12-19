@@ -1,5 +1,9 @@
 import allure
 import pytest
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -27,6 +31,11 @@ def test_get_audit_log_detail(ready_user_client):
         body = response.json()
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0
+        with allure.step("Validate audit log detail response JSON schema"):
+            try:
+                assert_json_schema(body, SCHEMAS_DIR / "audit_log" / "get_detail.json")
+            except ValidationError:
+                raise AssertionError("Audit log detail response does not match its JSON schema") from None
         data = body["Data"]
 
         for field in (

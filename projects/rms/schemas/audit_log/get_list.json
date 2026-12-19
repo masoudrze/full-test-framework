@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "required": [
+        "count",
+        "results"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "previous": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuditLog"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AuditLog": {
+      "type": "object",
+      "properties": {
+        "audit_log_id": {
+          "type": "integer"
+        },
+        "role_name": {
+          "type": "string"
+        },
+        "user_full_name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "service_name": {
+          "type": "string"
+        },
+        "action_type_name": {
+          "type": "string"
+        },
+        "action_type": {
+          "type": "integer"
+        },
+        "j_create_date": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_type",
+        "action_type_name",
+        "audit_log_id",
+        "description",
+        "j_create_date",
+        "role_name",
+        "service_name",
+        "user_full_name"
+      ]
+    }
+  }
+}

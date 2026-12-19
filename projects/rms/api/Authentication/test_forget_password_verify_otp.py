@@ -1,7 +1,10 @@
 import allure
 import pytest
+from jsonschema.exceptions import ValidationError
 
+from core.assertions import assert_json_schema
 from core.config import settings
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -23,6 +26,15 @@ def test_forget_password_verify_otp(unauthenticated_client, created_user_by_clie
         assert otp_response.json()["Success"] is True
         assert otp_response.json()["EniacResultCode"] == 0
 
+    with allure.step("Validate forgot password OTP response JSON schema"):
+        try:
+            assert_json_schema(
+                otp_response.json(),
+                SCHEMAS_DIR / "authentication" / "forget_password_send_otp.json",
+            )
+        except ValidationError:
+            raise AssertionError("Forgot password OTP response does not match its JSON schema") from None
+
     with allure.step("Verify the forgot password OTP"):
         response = unauthenticated_client.post(
             "/RMS/v1/forget_password_verify_otp",
@@ -35,3 +47,14 @@ def test_forget_password_verify_otp(unauthenticated_client, created_user_by_clie
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0
         assert "Data" in body
+
+    with allure.step("Validate forgot password verification response JSON schema"):
+        try:
+            assert_json_schema(
+                body,
+                SCHEMAS_DIR / "authentication" / "forget_password_verify_otp.json",
+            )
+        except ValidationError:
+            raise AssertionError(
+                "Forgot password verification response does not match its JSON schema"
+            ) from None

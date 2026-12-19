@@ -1,5 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -15,6 +19,12 @@ def test_get_roles(ready_user_client):
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
+
+    with allure.step("Validate role list response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "role" / "get_list.json")
+        except ValidationError:
+            raise AssertionError("Role list response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()

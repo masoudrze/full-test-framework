@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PermissionMenu"
+      }
+    }
+  },
+  "$defs": {
+    "PermissionMenu": {
+      "type": "object",
+      "properties": {
+        "menu_code": {
+          "type": "string"
+        },
+        "menu_english_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "menu_persian_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_menu_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PermissionItem"
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": [
+        "children",
+        "menu_code",
+        "menu_english_title",
+        "menu_persian_title",
+        "parent_menu_code",
+        "permissions"
+      ]
+    },
+    "PermissionItem": {
+      "type": "object",
+      "properties": {
+        "permission_id": {
+          "type": "integer"
+        },
+        "permission_english_title": {
+          "type": "string"
+        },
+        "permission_persian_title": {
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/SourceEnum"
+                },
+                {
+                  "$ref": "#/$defs/NullEnum"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "permission_english_title",
+        "permission_id",
+        "permission_persian_title",
+        "source"
+      ]
+    },
+    "SourceEnum": {
+      "enum": [
+        "user",
+        "role"
+      ],
+      "type": "string"
+    },
+    "NullEnum": {
+      "enum": [
+        null
+      ]
+    }
+  }
+}

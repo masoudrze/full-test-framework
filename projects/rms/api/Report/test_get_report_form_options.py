@@ -1,5 +1,9 @@
 ﻿import allure
 import pytest
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -16,6 +20,12 @@ def test_get_report_form_options(
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
+
+    with allure.step("Validate report form options response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "report" / "get_form_options.json")
+        except ValidationError:
+            raise AssertionError("Report form options response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()

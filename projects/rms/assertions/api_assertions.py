@@ -1,5 +1,9 @@
 import allure
+from jsonschema.exceptions import ValidationError
 from requests import Response
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 def assert_error_response(
@@ -17,5 +21,11 @@ def assert_error_response(
         assert isinstance(body, dict)
         assert body["Success"] is False
         assert body["EniacResultCode"] == expected_result_code
+
+    with allure.step("Validate error response JSON schema"):
+        try:
+            assert_json_schema(body, SCHEMAS_DIR / "common" / "error_response.json")
+        except ValidationError:
+            raise AssertionError("Error response does not match its JSON schema") from None
 
     return body

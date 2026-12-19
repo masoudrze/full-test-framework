@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "integer"
+        },
+        "report_title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "query": {
+          "type": "string"
+        },
+        "parameter": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "data_source": {
+          "type": "integer"
+        },
+        "report_category": {
+          "type": "integer"
+        },
+        "is_active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data_source",
+        "is_active",
+        "parameter",
+        "query",
+        "report_category",
+        "report_id",
+        "report_title"
+      ]
+    }
+  }
+}

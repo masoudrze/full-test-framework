@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "Message",
+    "EniacResultCode",
+    "Success",
+    "Data"
+  ],
+  "properties": {
+    "Message": {
+      "type": "string"
+    },
+    "EniacResultCode": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Success": {
+      "type": "boolean"
+    },
+    "Data": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "j_create_date": {
+          "type": "string"
+        },
+        "created_by": {
+          "type": "integer"
+        },
+        "modified_by": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "j_modified_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_user_ip": {
+          "type": "string"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "created_by",
+        "created_user_ip",
+        "is_active",
+        "j_create_date",
+        "j_modified_date",
+        "modified_by",
+        "permissions",
+        "role_id",
+        "title"
+      ]
+    }
+  }
+}

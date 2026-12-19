@@ -1,5 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -10,7 +14,8 @@ import allure
 @allure.severity(allure.severity_level.CRITICAL)
 def test_change_user_permissions(
     ready_user_client,
-    created_user_by_client
+    created_user_by_client,
+    defined_report_by_client,
 ):
 
     with allure.step("Prepare test data"):
@@ -31,8 +36,8 @@ def test_change_user_permissions(
         payload = {
             "role_ids": original_data["role_ids"],
             "permission_ids": [5, 6, 7, 8],
-            "report_category_ids": [2],
-            "report_ids": [1]
+            "report_category_ids": [defined_report_by_client["report_category"]],
+            "report_ids": [defined_report_by_client["report_id"]]
         }
 
         assert any(
@@ -52,6 +57,12 @@ def test_change_user_permissions(
 
     with allure.step("Validate response data"):
         body = response.json()
+
+        with allure.step("Validate updated user access response JSON schema"):
+            try:
+                assert_json_schema(body, SCHEMAS_DIR / "user" / "access.json")
+            except ValidationError:
+                raise AssertionError("User access response does not match its JSON schema") from None
 
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0

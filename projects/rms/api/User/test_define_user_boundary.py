@@ -9,6 +9,10 @@ from core.data_generator import (
     generate_national_code,
 )
 
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 from projects.rms.assertions.api_assertions import assert_error_response
 
 
@@ -188,6 +192,12 @@ def test_define_user_boundary_positive(
         assert response.status_code == 201, response.text
 
         body = response.json()
+
+        with allure.step("Validate created response JSON schema"):
+            try:
+                assert_json_schema(body, SCHEMAS_DIR / "user" / "create.json")
+            except ValidationError:
+                raise AssertionError("Created response does not match its JSON schema") from None
 
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0

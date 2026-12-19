@@ -1,4 +1,8 @@
 import pytest
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 import allure
 
 
@@ -17,6 +21,12 @@ def test_get_user_profile(ready_user_client, defined_user):
 
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 200, response.text
+
+    with allure.step("Validate response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "profile" / "get_user_profile.json")
+        except ValidationError:
+            raise AssertionError("Response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()

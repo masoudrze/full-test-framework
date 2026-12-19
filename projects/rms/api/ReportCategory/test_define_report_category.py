@@ -1,6 +1,9 @@
 import pytest
 import allure
+from jsonschema.exceptions import ValidationError
+from core.assertions import assert_json_schema
 from core.data_generator import generate_title
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -26,6 +29,11 @@ def test_define_report_category(ready_user_client):
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 201, response.text
 
+    with allure.step("Validate created report category response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "report_category" / "create.json")
+        except ValidationError:
+            raise AssertionError("Created report category response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()
@@ -66,6 +74,11 @@ def test_define_report_category_with_parent(ready_user_client,defined_report_cat
     with allure.step("Validate HTTP status code"):
         assert response.status_code == 201, response.text
 
+    with allure.step("Validate created report category response JSON schema"):
+        try:
+            assert_json_schema(response.json(), SCHEMAS_DIR / "report_category" / "create.json")
+        except ValidationError:
+            raise AssertionError("Created report category response does not match its JSON schema") from None
 
     with allure.step("Validate response data"):
         body = response.json()
