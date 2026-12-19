@@ -279,3 +279,36 @@ allure open allure-report
 | Jira ID | Description | Status |
 |---------|-------------|--------|
 | SN-19599 | Report category creation accepts a non-existent parent ID | Temporarily skipped |
+
+
+
+## Centralized API Client
+
+The framework uses `APIClient` to send HTTP requests through a
+centralized client.
+
+### Example
+
+```python
+from core.api_client import APIClient
+
+client = APIClient(
+    base_url="https://example.com",
+    timeout=30,
+    headers={"Accept": "application/json"},
+)
+
+try:
+    client.set_token("your-token")
+
+    response = client.get("/users", params={"page": 1})
+
+    print(response.status_code)
+    print(response.json())
+finally:
+    client.close()
+```
+
+The client supports `GET`, `POST`, `PUT`, `PATCH`, and `DELETE`.
+It also handles request timeouts and connection errors and attaches
+request and response details to Allure reports.
