@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["Message", "EniacResultCode", "Success", "Data"],
+  "properties": {
+    "Message": {"type": "string"},
+    "EniacResultCode": {"type": ["integer", "string"]},
+    "Success": {"type": "boolean"},
+    "Data": {
+      "type": "object",
+      "required": ["access_token", "force_change_pass", "refresh_token"],
+      "properties": {
+        "access_token": {"type": "string"},
+        "refresh_token": {"type": "string"},
+        "force_change_pass": {"type": "boolean"}
+      }
+    }
+  }
+}
