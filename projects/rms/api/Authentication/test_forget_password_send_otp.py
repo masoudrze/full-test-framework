@@ -1,5 +1,9 @@
 import allure
 import pytest
+from jsonschema.exceptions import ValidationError
+
+from core.assertions import assert_json_schema
+from projects.rms.schemas import SCHEMAS_DIR
 
 
 @pytest.mark.api
@@ -24,3 +28,14 @@ def test_forget_password_send_otp(unauthenticated_client, created_user_by_client
         assert body["Success"] is True
         assert body["EniacResultCode"] == 0
         assert "Data" in body
+
+    with allure.step("Validate forgot password OTP response JSON schema"):
+        try:
+            assert_json_schema(
+                body,
+                SCHEMAS_DIR / "authentication" / "forget_password_send_otp.json",
+            )
+        except ValidationError:
+            raise AssertionError(
+                "Forgot password OTP response does not match its JSON schema"
+            ) from None
