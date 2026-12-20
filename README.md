@@ -1,3 +1,71 @@
+# RMS API Test Automation
+
+## Prerequisites
+
+- Python 3.14
+- Access to the RMS Stage API
+- Access to the dedicated Oracle test database when cleanup is enabled
+- Java and Allure CLI 2.x for generating HTML reports
+
+## Setup
+
+Create and activate a virtual environment in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Create a local configuration file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and fill in the required Stage API, authentication, and
+data source settings. Keep this file private and do not commit it to Git.
+
+To enable cleanup after the RMS test session, configure:
+
+```dotenv
+RMS_DB_CLEANUP_ENABLED=true
+RMS_DB_USER=
+RMS_DB_PASSWORD=
+RMS_DB_DSN=host:port/service_name
+```
+
+Use only the dedicated test database. Cleanup is disabled by default
+in `.env.example`. Avoid running multiple test sessions against the
+same database at the same time.
+
+## Run Tests
+
+Run framework unit tests:
+
+```powershell
+python -m pytest tests/unit -v
+```
+
+Run all RMS API tests and generate an Allure report:
+
+```powershell
+python scripts/run_tests.py -s
+```
+
+View the report:
+
+```powershell
+allure open allure-report
+```
+
+
+
 ### API Request and Response Reporting
 
 All HTTP requests executed through APIClient are automatically
@@ -33,10 +101,6 @@ Masking supports nested dictionaries and lists.
 JSON attachments exceeding 100 KB are replaced with a size-limit
 notification to prevent excessively large Allure reports.
 
-### Running Framework Unit Tests
-
-python -m pytest tests/unit -v
-
 
 ## Dynamic Test Data Generation
 
@@ -66,16 +130,6 @@ role_title = generate_title("Role")
 report_title = generate_title("Report")
 
 user_identity = generate_user_identity()
-```
-
-### Example Output
-
-```json
-{
-    "national_code": "0000000019",
-    "mobile": "09121234567",
-    "user_name": "qa_a12bc345"
-}
 ```
 
 ### Guidelines
@@ -109,23 +163,11 @@ historical test results, trend analysis, and incremental build numbering.
 - Pytest exit code preservation
 - Error handling for missing results and Allure CLI failures
 
-### Prerequisites
-
-- Allure CLI 2.x
-- Java
-- allure-pytest
-
-Verify the installation:
+Verify the Allure CLI and Java installation:
 
 ```bash
 allure --version
 java -version
-```
-
-### Running All API Tests
-
-```bash
-python scripts/run_tests.py
 ```
 
 ### Running a Specific Test Suite
@@ -138,12 +180,6 @@ python scripts/run_tests.py projects/rms/api/Authentication
 
 ```bash
 python scripts/run_tests.py projects/rms/api/Authentication/test_login.py
-```
-
-### Opening the Allure Report
-
-```bash
-allure open allure-report
 ```
 
 ### Clearing Previous Allure Results
@@ -194,7 +230,8 @@ before generating a new report.
 The first execution initializes the history.
 Subsequent executions update the trend charts and build number.
 
-History is stored locally and excluded from Git.
+History is stored locally and excluded from Git. CI/CD environments require
+persistent storage to retain it between runs.
 
 Do not delete the allure-report directory unless you intend
 to reset the execution history.
@@ -204,16 +241,6 @@ to reset the execution history.
 ```bash
 python -m pytest tests/unit/test_allure_history.py tests/unit/test_run_tests.py -v --alluredir=artifacts/unit-allure-results
 ```
-
-The reporting module includes 34 unit tests covering:
-
-- History initialization and migration
-- Build number calculation
-- Executor metadata generation
-- Report generation
-- Test runner behavior
-- Exit code handling
-- Error handling
 
 ### Exit Code Handling
 
@@ -234,7 +261,6 @@ the runner returns exit code 1.
 - Use scripts/run_tests.py to automatically maintain report history.
 - Direct pytest execution does not automatically generate an HTML report.
 - Unit test results should be stored separately from API test results.
-- CI/CD environments require persistent storage for report history.
 
 
 
@@ -308,12 +334,6 @@ python scripts/run_tests.py projects/rms/api -rs
 
 ```powershell
 python scripts/run_tests.py projects/rms/api -m "not negative"
-```
-
-### View Allure Report
-
-```powershell
-allure open allure-report
 ```
 
 ## Centralized API Client
