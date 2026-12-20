@@ -6,6 +6,7 @@ from core.sanitizer import sanitize_data, is_sensitive_field
 @pytest.mark.parametrize("field", [
     "password",
     "PASSWORD",
+    "confirm_new_password",
     "Authorization",
     "access_token",
     "Access-Token",
@@ -54,3 +55,15 @@ def test_original_data_not_modified():
     sanitize_data(data)
 
     assert data["password"] == "123456"
+
+
+def test_confirm_new_password_is_masked():
+    data = {
+        "body": {
+            "confirm_new_password": "example-password"
+        }
+    }
+
+    result = sanitize_data(data)
+
+    assert result["body"]["confirm_new_password"] == "***"

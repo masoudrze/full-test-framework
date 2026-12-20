@@ -5,6 +5,7 @@ SENSITIVE_FIELDS = {
     "old_password",
     "new_password",
     "confirm_password",
+    "confirm_new_password",
     "current_password",
     "access_token",
     "refresh_token",
