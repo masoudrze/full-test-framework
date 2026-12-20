@@ -117,3 +117,5 @@ def reset_rms_test_data_after_session(request):
             )
 
         connection.commit()
+
+        print("\nRMS test database cleanup completed successfully.")
