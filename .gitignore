@@ -25,6 +25,7 @@ artifacts/screenshots/*
 !artifacts/screenshots/.gitkeep
 artifacts/allure-results/
 artifacts/unit-allure-results/
+artifacts/schema-allure-check/
 
 # Allure artifacts
 allure-results/
