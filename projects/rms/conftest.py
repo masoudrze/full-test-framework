@@ -1,3 +1,9 @@
+import os
+
+import pytest
+from dotenv import load_dotenv
+
+
 from .fixtures.auth import (
     api_client,
     authenticated_admin,
@@ -42,3 +48,72 @@ from .fixtures.report_column_permission import (
     defined_report_column_permission_by_client,
 )
 
+
+@pytest.fixture(scope="session", autouse=True)
+def reset_rms_test_data_after_session(request):
+    """Reset the dedicated test database after an RMS test session."""
+
+    load_dotenv()
+
+    enabled = os.getenv(
+        "RMS_DB_CLEANUP_ENABLED",
+        "false",
+    ).strip().lower()
+
+    if enabled not in {"true", "false"}:
+        raise pytest.UsageError(
+            "RMS_DB_CLEANUP_ENABLED must be true or false"
+        )
+
+    if enabled == "false":
+        yield
+        return
+
+    num_processes = getattr(
+        request.config.option,
+        "numprocesses",
+        None,
+    )
+
+    if (
+        request.config.pluginmanager.hasplugin("xdist")
+        and num_processes not in (None, 0, "0")
+    ):
+        raise pytest.UsageError(
+            "RMS database cleanup does not support parallel pytest workers"
+        )
+
+    required_settings = (
+        "RMS_DB_USER",
+        "RMS_DB_PASSWORD",
+        "RMS_DB_DSN",
+    )
+
+    missing_settings = [
+        name
+        for name in required_settings
+        if not os.getenv(name)
+    ]
+
+    if missing_settings:
+        raise pytest.UsageError(
+            "Missing RMS database settings: "
+            + ", ".join(missing_settings)
+        )
+
+    yield
+
+    import oracledb
+
+    with oracledb.connect(
+        user=os.environ["RMS_DB_USER"],
+        password=os.environ["RMS_DB_PASSWORD"],
+        dsn=os.environ["RMS_DB_DSN"],
+    ) as connection:
+
+        with connection.cursor() as cursor:
+            cursor.callproc(
+                "REPORT_MANAGEMENT_SYSTEM.SP_RESET_RMS_DATA"
+            )
+
+        connection.commit()
